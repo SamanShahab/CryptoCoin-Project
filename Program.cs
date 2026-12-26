@@ -7,10 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-var cs = builder.Configuration.GetConnectionString("cs");
-var dataSourceBuilder = new Npgsql.NpgsqlDataSourceBuilder(cs);
-var dataSource = dataSourceBuilder.Build();
-builder.Services.AddDbContext<Mydbcontext>(a => a.UseNpgsql(dataSource));
+var cs = Environment.GetEnvironmentVariable("ConnectionStrings__cs") 
+         ?? builder.Configuration.GetConnectionString("cs");
+builder.Services.AddDbContext<Mydbcontext>(a => a.UseNpgsql(cs));
 builder.Services.AddTransient<EmailService>();
 builder.Services.AddTransient<SmsService>();
 builder.Services.AddSession();
