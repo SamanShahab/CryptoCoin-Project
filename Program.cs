@@ -8,12 +8,19 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 var cs = builder.Configuration.GetConnectionString("cs");
-builder.Services.AddDbContext<Mydbcontext>(a => a.UseSqlServer(cs));
+builder.Services.AddDbContext<Mydbcontext>(a => a.UseNpgsql(cs));
 builder.Services.AddTransient<EmailService>();
 builder.Services.AddTransient<SmsService>();
 builder.Services.AddSession();
 var app = builder.Build();
 app.UseSession();
+
+// Auto migrate database on startup
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<Mydbcontext>();
+    db.Database.Migrate();
+}
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
