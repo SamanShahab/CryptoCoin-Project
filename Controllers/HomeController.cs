@@ -1,0 +1,123 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
+using WebApplication1.Models;
+using WebApplication1.Services;
+
+namespace WebApplication1.Controllers
+{
+    public class HomeController : Controller
+    {
+        private Mydbcontext db;
+        private EmailService email;
+        private SmsService sms;
+        public HomeController(Mydbcontext mydb, EmailService e, SmsService mysms)
+        {
+            db = mydb;
+            email = e;
+            sms = mysms;
+        }
+
+        public IActionResult Index()
+        {
+            return View();
+        }
+        public IActionResult Login()
+        {
+
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Login(UsersModel user)
+        {
+            {
+                var data = db.Users.FirstOrDefault(a => a.Email == user.Email);
+
+                if (data != null)
+                {
+                    var passhasher = new PasswordHasher<UsersModel>();
+                    var result = passhasher.VerifyHashedPassword(user, data.Password, user.Password);
+
+                    if (result == PasswordVerificationResult.Success)
+                    {
+                        HttpContext.Session.SetInt32("userid", data.Id);
+						HttpContext.Session.SetString("status", data.Status);
+						return RedirectToAction("Index","Main");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError("Password", "Invalid Password");
+                        return View(user);
+                    }
+
+
+
+                }
+                else
+                {
+                    ModelState.AddModelError("Email", "Invalid Email Address");
+                    return View(user);
+                }
+            }
+
+        }
+        public IActionResult Register()
+        {
+
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Register(UsersModel user)
+        {
+            if (ModelState.IsValid)
+            {
+                var data = db.Users.FirstOrDefault(a => a.Email == user.Email);
+                if (data == null)
+                {
+                    var passhasher = new PasswordHasher<UsersModel>();
+                    var hashpass = passhasher.HashPassword(user, user.Password);
+                    user.AccountNumber = GenerateUniqueAccountNumber();
+                    email.SendEmail(user.Email, "My Bank Account Num", user.AccountNumber);
+                    var phone = "+92" + user.Contact;
+                    sms.SendSms(phone, $"My Bank Account Num {user.AccountNumber}");
+                    user.Password = hashpass;
+                    user.Status = "Admin";
+                    user.Contact = phone;
+                    user.Balance = 0;
+                    db.Users.Add(user);
+                    db.SaveChanges();
+                    return RedirectToAction("Login");
+                }
+                else
+                {
+                    ModelState.AddModelError("Email", "Email already taken");
+                    return View(user);
+                }
+            }
+            else
+            {
+                return View(user);
+            }
+
+        }
+        private string GenerateUniqueAccountNumber()
+        {
+            string accountNumber = "";
+            bool isUnique = false;
+            Random random = new Random(); // Instantiate Random outside the loop
+
+            // Loop until we generate a unique account number
+            while (!isUnique)
+            {
+                // Generate a random 12-digit number
+                accountNumber = random.NextInt64(100000000000, 999999999999).ToString();
+
+                // Check if the account number already exists
+                isUnique = !db.Users.Any(u => u.AccountNumber == accountNumber);
+            }
+
+            return accountNumber;
+        }
+
+    }
+}

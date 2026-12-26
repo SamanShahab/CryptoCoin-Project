@@ -1,0 +1,115 @@
+﻿
+@{
+    Layout = "MainLayout";
+}
+
+@model WebApplication1.Models.TransactionModel
+<div class="container">
+    <div class="page-inner">
+        <div class="page-header">
+            <h3 class="fw-bold mb-3">Forms</h3>
+            <ul class="breadcrumbs mb-3">
+                <li class="nav-home">
+                    <a href="#">
+                        <i class="icon-home"></i>
+                    </a>
+                </li>
+                <li class="separator">
+                    <i class="icon-arrow-right"></i>
+                </li>
+                <li class="nav-item">
+                    <a href="#">Forms</a>
+                </li>
+                <li class="separator">
+                    <i class="icon-arrow-right"></i>
+                </li>
+                <li class="nav-item">
+                    <a href="#">Basic Form</a>
+                </li>
+            </ul>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Form Elements</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12 col-lg-12">
+                                <form asp-controller="main" asp-action="NewTransaction" method="post">
+                                    <div class="form-group">
+                                        <label for="BankName">Bank Name</label>
+                                        <input asp-for="BankName" class="form-control" id="email2" placeholder="Enter Your Bank Name">
+                                        <span asp-validation-for="BankName" class="text-danger"></span>
+                                        <small id="emailHelp2" class="form-text text-muted"></small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="email2">Account Number</label>
+                                        <input asp-for="AccountNumber" class="form-control" id="email2" placeholder="Enter Account">
+                                        <span asp-validation-for="AccountNumber"></span>
+                                        <small id="emailHelp2" class="form-text text-muted"></small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="Reason">Reason</label>
+                                        <input asp-for="Reason" class="form-control" id="email2" placeholder="Enter Your Reason">
+                                        <span asp-validation-for="Reason"></span>
+                                        <small id="emailHelp2" class="form-text text-muted"></small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="password">Enter Your Amount</label>
+                                        <input asp-for="Amount" class="form-control" id="password" placeholder="Enter Amount">
+                                        <span asp-validation-for="Amount"></span>
+                                    </div>
+
+                                    <div class="form-group d-flex">
+                                        <input asp-for="Code" class="form-control flex-grow-1 me-2" id="password" placeholder="Enter Code">
+                                      
+                                        <span asp-validation-for="Code"></span>
+                                        
+                                    </div>
+                                    <a class="btn btn-danger" id="Code">Get Code</a>
+                                   
+
+                                    <div class="card-action">
+                                        <button class="btn btn-danger">Credit</button>
+
+                                    </div>
+
+                                </form>
+
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#Code').on("click", function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: '@Url.Action("GetCode", "Admin")',
+                type: "post",
+                success: function (a) {
+                    console.log(a);
+                    
+                    
+                },
+                error: function () { }
+            })
+        })
+       
+    })
+</script>
+
