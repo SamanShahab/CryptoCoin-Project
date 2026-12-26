@@ -13,7 +13,9 @@ namespace WebApplication1.Controllers
         public IActionResult Index()
 		{
             var id = HttpContext.Session.GetInt32("userid");
+            if (id == null) return RedirectToAction("Login", "Home");
             var data = db.Users.FirstOrDefault(a=>a.Id==id);
+            if (data == null) return RedirectToAction("Login", "Home");
             var trans = db.Transaction.Where(a => a.AccountNumber == data.AccountNumber).ToList();
             DataViewModel model = new DataViewModel() {
             user=data,
