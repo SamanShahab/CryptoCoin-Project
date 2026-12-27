@@ -48,7 +48,8 @@ namespace WebApplication1.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { success = false, error = ex.Message });
+                var inner = ex.InnerException?.Message ?? ex.Message;
+                return Json(new { success = false, error = inner });
             }
         }
 
