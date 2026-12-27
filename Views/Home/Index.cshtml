@@ -3,238 +3,661 @@
     Layout = "_Layout1";
 }
 
-<!-- Hero Start -->
-<div class="container-fluid hero-header">
-    <div class="container py-5">
+<style>
+    /* ── Hero ── */
+    .hero-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+    .hero-header::before {
+        content: '';
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 20% 50%, rgba(79,70,229,0.3) 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 20%, rgba(6,182,212,0.2) 0%, transparent 50%);
+    }
+    .hero-title { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.15; letter-spacing: -1px; }
+    .hero-title .highlight {
+        background: linear-gradient(135deg, #f59e0b, #ef4444);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-subtitle { font-size: 1.1rem; color: #94a3b8; line-height: 1.8; }
+    .btn-hero-primary {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        border: none; color: #fff; padding: 14px 36px; border-radius: 50px;
+        font-weight: 600; font-size: 1rem;
+        box-shadow: 0 8px 30px rgba(79,70,229,0.4);
+        transition: all 0.3s ease; text-decoration: none; display: inline-block;
+    }
+    .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(79,70,229,0.55); color: #fff; }
+    .btn-hero-outline {
+        border: 2px solid rgba(255,255,255,0.3); color: #fff; padding: 14px 36px;
+        border-radius: 50px; font-weight: 600; font-size: 1rem;
+        background: rgba(255,255,255,0.05); backdrop-filter: blur(8px);
+        transition: all 0.3s ease; text-decoration: none; display: inline-block;
+    }
+    .btn-hero-outline:hover { background: rgba(255,255,255,0.15); border-color: #fff; color: #fff; transform: translateY(-3px); }
+    .hero-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(79,70,229,0.2); border: 1px solid rgba(79,70,229,0.4);
+        color: #a5b4fc; padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 500;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+    /* Floating particles */
+    .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .particle {
+        position: absolute; border-radius: 50%;
+        background: rgba(79,70,229,0.15); border: 1px solid rgba(79,70,229,0.2);
+        animation: float-particle linear infinite;
+    }
+    @keyframes float-particle {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+    .hero-img-wrap { position: relative; }
+    .hero-img-wrap::before {
+        content: ''; position: absolute; inset: -20px;
+        background: radial-gradient(circle, rgba(79,70,229,0.2) 0%, transparent 70%);
+        border-radius: 50%; animation: glow-pulse 3s ease-in-out infinite;
+    }
+    @keyframes glow-pulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.1);opacity:1} }
+    .hero-img-wrap img { animation: float-img 4s ease-in-out infinite; filter: drop-shadow(0 20px 40px rgba(79,70,229,0.4)); }
+    @keyframes float-img { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+
+    /* Stats row in hero */
+    .hero-stats { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; margin-top: 28px; }
+    .hero-stat-num { font-size: 1.6rem; font-weight: 800; color: #fff; }
+    .hero-stat-label { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── Features ── */
+    .features-section { background: #f8faff; padding: 100px 0; }
+    .feature-card {
+        background: #fff; border-radius: 20px; padding: 32px 28px;
+        border: 1px solid rgba(79,70,229,0.08);
+        transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, #4f46e5, #06b6d4);
+        transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+    }
+    .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(79,70,229,0.12); border-color: rgba(79,70,229,0.2); }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-icon {
+        width: 64px; height: 64px; border-radius: 16px;
+        background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(6,182,212,0.1));
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.6rem; color: #4f46e5; margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+    .feature-card:hover .feature-icon { background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #fff; transform: rotate(5deg) scale(1.1); }
+</style>
+
+<!-- Hero -->
+<div class="hero-header">
+    <div class="particles" id="particles"></div>
+    <div class="container position-relative" style="z-index:2;">
         <div class="row g-5 align-items-center py-5">
-            <div class="col-lg-6 text-center text-lg-start">
-                <h1 class="display-4 text-white animated slideInLeft mb-4">The Best Platform For <span class="text-warning">Crypto Trading</span></h1>
-                <p class="text-white animated slideInLeft mb-4 pb-2">Buy, sell and trade cryptocurrency with ease. Secure, fast and reliable digital currency platform trusted by thousands of users worldwide.</p>
-                <a asp-controller="Home" asp-action="Register" class="btn btn-primary py-3 px-5 me-3 animated slideInLeft">Get Started</a>
-                <a asp-controller="Home" asp-action="Login" class="btn btn-outline-light py-3 px-5 animated slideInLeft">Login</a>
-            </div>
-            <div class="col-lg-6 text-center animated slideInRight">
-                <img class="img-fluid" src="~/img/hero-1.png" alt="CryptoCoin Hero" />
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Hero End -->
-
-<!-- Features Start -->
-<div class="container-fluid py-5">
-    <div class="container py-5">
-        <div class="row g-5">
-            <div class="col-lg-4 col-md-6">
-                <div class="d-flex align-items-center bg-light rounded p-4 mb-4">
-                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-4" style="width:60px;height:60px;min-width:60px;">
-                        <i class="fa fa-shield-alt text-white fa-2x"></i>
-                    </div>
-                    <div>
-                        <h5 class="mb-1">Secure Wallet</h5>
-                        <p class="mb-0 text-muted">Your funds are protected with bank-level security.</p>
-                    </div>
-                </div>
-                <div class="d-flex align-items-center bg-light rounded p-4">
-                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-4" style="width:60px;height:60px;min-width:60px;">
-                        <i class="fa fa-dollar-sign text-white fa-2x"></i>
-                    </div>
-                    <div>
-                        <h5 class="mb-1">Low Fees</h5>
-                        <p class="mb-0 text-muted">Minimal transaction fees on all transfers.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 text-center">
-                <img class="img-fluid" src="~/img/hero-2.png" alt="Features" style="max-height:350px;" />
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="d-flex align-items-center bg-light rounded p-4 mb-4">
-                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-4" style="width:60px;height:60px;min-width:60px;">
-                        <i class="fa fa-bolt text-white fa-2x"></i>
-                    </div>
-                    <div>
-                        <h5 class="mb-1">Fast Transactions</h5>
-                        <p class="mb-0 text-muted">Lightning fast transfers across the globe.</p>
-                    </div>
-                </div>
-                <div class="d-flex align-items-center bg-light rounded p-4">
-                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-4" style="width:60px;height:60px;min-width:60px;">
-                        <i class="fa fa-headset text-white fa-2x"></i>
-                    </div>
-                    <div>
-                        <h5 class="mb-1">24/7 Support</h5>
-                        <p class="mb-0 text-muted">Round the clock customer support for you.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Features End -->
-
-<!-- About Start -->
-<div class="container-fluid py-5">
-    <div class="container py-5">
-        <div class="row g-5 align-items-center">
             <div class="col-lg-6">
-                <img class="img-fluid rounded" src="~/img/about.png" alt="About CryptoCoin" />
-            </div>
-            <div class="col-lg-6">
-                <small class="text-primary text-uppercase fw-bold letter-spacing-2">About Us</small>
-                <h1 class="display-6 mt-2 mb-4">We Are The Most Trusted Crypto Platform</h1>
-                <p class="text-muted mb-4">CryptoCoin is a next-generation digital banking and cryptocurrency platform. We provide secure, fast, and transparent financial services to users worldwide. Our platform supports multiple currencies and offers real-time transaction tracking.</p>
-                <div class="row g-3 mb-4">
-                    <div class="col-sm-6">
-                        <div class="d-flex align-items-center">
-                            <i class="fa fa-check-circle text-primary fa-2x me-3"></i>
-                            <span>Secure Transactions</span>
-                        </div>
+                <div data-aos="fade-right" data-aos-delay="100">
+                    <span class="hero-badge mb-4 d-inline-flex"><span class="dot"></span> Live Trading Available</span>
+                </div>
+                <h1 class="hero-title text-white mt-3 mb-4" data-aos="fade-right" data-aos-delay="200">
+                    The Future of <span class="highlight">Crypto Trading</span> Is Here
+                </h1>
+                <p class="hero-subtitle mb-5" data-aos="fade-right" data-aos-delay="300">
+                    Buy, sell and trade cryptocurrency with ease. Secure, fast and reliable digital currency platform trusted by thousands worldwide.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-5" data-aos="fade-right" data-aos-delay="400">
+                    <a asp-controller="Home" asp-action="Register" class="btn-hero-primary">
+                        <i class="fas fa-rocket me-2"></i>Get Started Free
+                    </a>
+                    <a asp-controller="Home" asp-action="Login" class="btn-hero-outline">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </a>
+                </div>
+                <div class="hero-stats row g-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="col-4">
+                        <div class="hero-stat-num">50K+</div>
+                        <div class="hero-stat-label">Active Users</div>
                     </div>
-                    <div class="col-sm-6">
-                        <div class="d-flex align-items-center">
-                            <i class="fa fa-check-circle text-primary fa-2x me-3"></i>
-                            <span>Real-time Tracking</span>
-                        </div>
+                    <div class="col-4">
+                        <div class="hero-stat-num">$2B+</div>
+                        <div class="hero-stat-label">Volume Traded</div>
                     </div>
-                    <div class="col-sm-6">
-                        <div class="d-flex align-items-center">
-                            <i class="fa fa-check-circle text-primary fa-2x me-3"></i>
-                            <span>Multi-currency Support</span>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="d-flex align-items-center">
-                            <i class="fa fa-check-circle text-primary fa-2x me-3"></i>
-                            <span>Instant Transfers</span>
-                        </div>
+                    <div class="col-4">
+                        <div class="hero-stat-num">99.9%</div>
+                        <div class="hero-stat-label">Uptime</div>
                     </div>
                 </div>
-                <a asp-controller="Home" asp-action="Register" class="btn btn-primary py-3 px-5">Get Started</a>
+            </div>
+            <div class="col-lg-6 text-center" data-aos="fade-left" data-aos-delay="300">
+                <div class="hero-img-wrap">
+                    <img class="img-fluid" src="~/img/hero-1.png" alt="CryptoCoin Hero" style="max-height:480px;" />
+                </div>
             </div>
         </div>
     </div>
 </div>
-<!-- About End -->
 
-<!-- Services Start -->
-<div class="container-fluid bg-light py-5">
-    <div class="container py-5">
-        <div class="text-center mx-auto mb-5" style="max-width:600px;">
-            <small class="text-primary text-uppercase fw-bold">Our Services</small>
-            <h1 class="display-6 mt-2">What We Offer</h1>
+<!-- Features -->
+<div class="features-section" id="features">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">Why Choose Us</span>
+            <h2 class="display-6 fw-bold mt-3">Built for the Modern Trader</h2>
+            <p class="text-muted mt-2" style="max-width:500px;margin:auto;">Everything you need to trade, invest and manage your crypto portfolio in one place.</p>
         </div>
         <div class="row g-4">
-            <div class="col-lg-4 col-md-6">
-                <div class="bg-white rounded text-center p-4 h-100 shadow-sm">
-                    <img src="~/img/icon-2.png" alt="" class="mb-4" style="width:60px;" />
-                    <h5 class="mb-3">Currency Wallet</h5>
-                    <p class="text-muted mb-0">Store and manage your digital currencies in one secure place with full control.</p>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card h-100">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h5 class="fw-700 mb-2">Bank-Level Security</h5>
+                    <p class="text-muted mb-0" style="font-size:0.9rem;">256-bit encryption and multi-factor authentication protect your funds 24/7.</p>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="bg-white rounded text-center p-4 h-100 shadow-sm">
-                    <img src="~/img/icon-3.png" alt="" class="mb-4" style="width:60px;" />
-                    <h5 class="mb-3">Currency Exchange</h5>
-                    <p class="text-muted mb-0">Exchange between multiple currencies at competitive rates instantly.</p>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card h-100">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h5 class="fw-700 mb-2">Lightning Fast</h5>
+                    <p class="text-muted mb-0" style="font-size:0.9rem;">Transactions processed in milliseconds. No delays, no waiting.</p>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="bg-white rounded text-center p-4 h-100 shadow-sm">
-                    <img src="~/img/icon-4.png" alt="" class="mb-4" style="width:60px;" />
-                    <h5 class="mb-3">Bitcoin Investment</h5>
-                    <p class="text-muted mb-0">Invest in Bitcoin and other top cryptocurrencies with ease and confidence.</p>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card h-100">
+                    <div class="feature-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <h5 class="fw-700 mb-2">Ultra Low Fees</h5>
+                    <p class="text-muted mb-0" style="font-size:0.9rem;">Industry-lowest fees on all transfers and currency exchanges.</p>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="bg-white rounded text-center p-4 h-100 shadow-sm">
-                    <img src="~/img/icon-5.png" alt="" class="mb-4" style="width:60px;" />
-                    <h5 class="mb-3">Token Sale</h5>
-                    <p class="text-muted mb-0">Participate in token sales and ICOs directly from your CryptoCoin account.</p>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="bg-white rounded text-center p-4 h-100 shadow-sm">
-                    <img src="~/img/icon-6.png" alt="" class="mb-4" style="width:60px;" />
-                    <h5 class="mb-3">Secure Payments</h5>
-                    <p class="text-muted mb-0">Send and receive payments globally with end-to-end encryption.</p>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="bg-white rounded text-center p-4 h-100 shadow-sm">
-                    <img src="~/img/icon-7.png" alt="" class="mb-4" style="width:60px;" />
-                    <h5 class="mb-3">Transaction History</h5>
-                    <p class="text-muted mb-0">Track all your transactions in real-time with detailed history reports.</p>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-card h-100">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h5 class="fw-700 mb-2">24/7 Support</h5>
+                    <p class="text-muted mb-0" style="font-size:0.9rem;">Our expert team is always available to help you anytime, anywhere.</p>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<!-- Services End -->
 
-<!-- Stats Start -->
-<div class="container-fluid py-5" style="background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);">
-    <div class="container py-5">
-        <div class="row g-4 text-center text-white">
-            <div class="col-lg-3 col-md-6">
-                <i class="fa fa-users fa-3x mb-3"></i>
-                <h2 class="fw-bold">50,000+</h2>
-                <p class="mb-0 opacity-75">Active Users</p>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <i class="fa fa-exchange-alt fa-3x mb-3"></i>
-                <h2 class="fw-bold">1M+</h2>
-                <p class="mb-0 opacity-75">Transactions</p>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <i class="fa fa-coins fa-3x mb-3"></i>
-                <h2 class="fw-bold">20+</h2>
-                <p class="mb-0 opacity-75">Currencies Supported</p>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <i class="fa fa-globe fa-3x mb-3"></i>
-                <h2 class="fw-bold">100+</h2>
-                <p class="mb-0 opacity-75">Countries</p>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Stats End -->
+<style>
+    /* ── About ── */
+    .about-section { padding: 100px 0; background: #fff; }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img { border-radius: 24px; box-shadow: 0 30px 80px rgba(79,70,229,0.15); }
+    .about-img-wrap .exp-badge {
+        position: absolute; bottom: -20px; right: -20px;
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        color: #fff; border-radius: 20px; padding: 20px 24px; text-align: center;
+        box-shadow: 0 10px 30px rgba(79,70,229,0.4);
+    }
+    .about-img-wrap .exp-badge .num { font-size: 2.2rem; font-weight: 800; line-height: 1; }
+    .about-img-wrap .exp-badge .lbl { font-size: 0.75rem; opacity: 0.85; letter-spacing: 1px; }
+    .about-img-wrap .floating-card {
+        position: absolute; top: 30px; left: -30px;
+        background: #fff; border-radius: 16px; padding: 16px 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        display: flex; align-items: center; gap: 12px;
+        animation: float-card 3s ease-in-out infinite;
+    }
+    @keyframes float-card { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .about-check-item {
+        display: flex; align-items: flex-start; gap: 14px;
+        padding: 14px 18px; border-radius: 12px; margin-bottom: 12px;
+        background: #f8faff; border: 1px solid rgba(79,70,229,0.06);
+        transition: all 0.3s ease;
+    }
+    .about-check-item:hover { background: rgba(79,70,229,0.05); border-color: rgba(79,70,229,0.15); transform: translateX(6px); }
+    .about-check-icon {
+        width: 36px; height: 36px; min-width: 36px; border-radius: 50%;
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.85rem;
+    }
+    .btn-about {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        border: none; color: #fff; padding: 14px 36px; border-radius: 50px;
+        font-weight: 600; box-shadow: 0 8px 25px rgba(79,70,229,0.35);
+        transition: all 0.3s; text-decoration: none; display: inline-block;
+    }
+    .btn-about:hover { transform: translateY(-3px); box-shadow: 0 14px 35px rgba(79,70,229,0.5); color: #fff; }
+</style>
 
-<!-- Payment Methods Start -->
-<div class="container-fluid py-5 bg-light">
-    <div class="container py-5">
-        <div class="text-center mx-auto mb-5" style="max-width:600px;">
-            <small class="text-primary text-uppercase fw-bold">Payment Methods</small>
-            <h1 class="display-6 mt-2">We Accept All Major Payments</h1>
-        </div>
-        <div class="row g-4 justify-content-center align-items-center">
-            <div class="col-6 col-md-3 text-center">
-                <img src="~/img/payment-1.png" alt="Payment 1" class="img-fluid" style="max-height:60px;" />
+<!-- About -->
+<div class="about-section" id="about">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="about-img-wrap">
+                    <img src="~/img/about.png" alt="About CryptoCoin" class="img-fluid w-100" />
+                    <div class="exp-badge">
+                        <div class="num">5+</div>
+                        <div class="lbl">YEARS<br/>EXPERIENCE</div>
+                    </div>
+                    <div class="floating-card d-none d-md-flex">
+                        <div style="width:42px;height:42px;background:linear-gradient(135deg,#4f46e5,#06b6d4);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;">+24.5%</div>
+                            <div style="font-size:0.75rem;color:#64748b;">Monthly Growth</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="col-6 col-md-3 text-center">
-                <img src="~/img/payment-2.png" alt="Payment 2" class="img-fluid" style="max-height:60px;" />
-            </div>
-            <div class="col-6 col-md-3 text-center">
-                <img src="~/img/payment-3.png" alt="Payment 3" class="img-fluid" style="max-height:60px;" />
-            </div>
-            <div class="col-6 col-md-3 text-center">
-                <img src="~/img/payment-4.png" alt="Payment 4" class="img-fluid" style="max-height:60px;" />
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Payment Methods End -->
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+                <span class="section-badge">About Us</span>
+                <h2 class="display-6 fw-bold mt-3 mb-4">We Are The Most <span style="color:#4f46e5;">Trusted</span> Crypto Platform</h2>
+                <p class="text-muted mb-4" style="line-height:1.9;">CryptoCoin is a next-generation digital banking and cryptocurrency platform. We provide secure, fast, and transparent financial services to users worldwide with real-time transaction tracking.</p>
 
-<!-- CTA Start -->
-<div class="container-fluid py-5">
-    <div class="container py-5">
-        <div class="bg-primary rounded p-5 text-center text-white">
-            <h1 class="display-6 mb-4">Ready to Start Trading?</h1>
-            <p class="mb-4 opacity-75">Join thousands of users who trust CryptoCoin for their digital currency needs.</p>
-            <a asp-controller="Home" asp-action="Register" class="btn btn-warning btn-lg py-3 px-5 me-3">Create Account</a>
-            <a asp-controller="Home" asp-action="Login" class="btn btn-outline-light btn-lg py-3 px-5">Sign In</a>
+                <div class="about-check-item">
+                    <div class="about-check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div class="fw-600">Secure Transactions</div>
+                        <div class="text-muted" style="font-size:0.85rem;">End-to-end encrypted with military-grade security protocols.</div>
+                    </div>
+                </div>
+                <div class="about-check-item">
+                    <div class="about-check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div class="fw-600">Real-time Tracking</div>
+                        <div class="text-muted" style="font-size:0.85rem;">Monitor all your transactions live with instant notifications.</div>
+                    </div>
+                </div>
+                <div class="about-check-item">
+                    <div class="about-check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div class="fw-600">Multi-currency Support</div>
+                        <div class="text-muted" style="font-size:0.85rem;">Trade 20+ cryptocurrencies and fiat currencies seamlessly.</div>
+                    </div>
+                </div>
+                <div class="about-check-item">
+                    <div class="about-check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div class="fw-600">Instant Transfers</div>
+                        <div class="text-muted" style="font-size:0.85rem;">Send money globally in seconds with zero delays.</div>
+                    </div>
+                </div>
+
+                <a asp-controller="Home" asp-action="Register" class="btn-about mt-4">
+                    <i class="fas fa-arrow-right me-2"></i>Start Your Journey
+                </a>
+            </div>
         </div>
     </div>
 </div>
-<!-- CTA End -->
+
+<style>
+    .about-section { padding: 100px 0; background: #fff; }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img { border-radius: 24px; box-shadow: 0 30px 80px rgba(79,70,229,0.15); }
+    .exp-badge {
+        position: absolute; bottom: -20px; right: -20px;
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        color: #fff; border-radius: 20px; padding: 20px 24px; text-align: center;
+        box-shadow: 0 10px 30px rgba(79,70,229,0.4);
+    }
+    .exp-badge .num { font-size: 2.2rem; font-weight: 800; line-height: 1; }
+    .exp-badge .lbl { font-size: 0.75rem; opacity: 0.85; letter-spacing: 1px; }
+    .floating-card {
+        position: absolute; top: 30px; left: -30px;
+        background: #fff; border-radius: 16px; padding: 16px 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        display: flex; align-items: center; gap: 12px;
+        animation: float-card 3s ease-in-out infinite;
+    }
+    @keyframes float-card { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .about-check-item {
+        display: flex; align-items: flex-start; gap: 14px;
+        padding: 14px 18px; border-radius: 12px; margin-bottom: 12px;
+        background: #f8faff; border: 1px solid rgba(79,70,229,0.06);
+        transition: all 0.3s ease;
+    }
+    .about-check-item:hover { background: rgba(79,70,229,0.05); border-color: rgba(79,70,229,0.15); transform: translateX(6px); }
+    .about-check-icon {
+        width: 36px; height: 36px; min-width: 36px; border-radius: 50%;
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.85rem;
+    }
+    .btn-about {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        border: none; color: #fff; padding: 14px 36px; border-radius: 50px;
+        font-weight: 600; box-shadow: 0 8px 25px rgba(79,70,229,0.35);
+        transition: all 0.3s; text-decoration: none; display: inline-block;
+    }
+    .btn-about:hover { transform: translateY(-3px); box-shadow: 0 14px 35px rgba(79,70,229,0.5); color: #fff; }
+</style>
+
+<div class="about-section" id="about">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="about-img-wrap">
+                    <img src="~/img/about.png" alt="About" class="img-fluid w-100" />
+                    <div class="exp-badge">
+                        <div class="num">5+</div>
+                        <div class="lbl">YEARS<br/>EXPERIENCE</div>
+                    </div>
+                    <div class="floating-card d-none d-md-flex">
+                        <div style="width:42px;height:42px;background:linear-gradient(135deg,#4f46e5,#06b6d4);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;">+24.5%</div>
+                            <div style="font-size:0.75rem;color:#64748b;">Monthly Growth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+                <span class="section-badge">About Us</span>
+                <h2 class="display-6 fw-bold mt-3 mb-4">We Are The Most <span style="color:#4f46e5;">Trusted</span> Crypto Platform</h2>
+                <p class="text-muted mb-4" style="line-height:1.9;">CryptoCoin is a next-generation digital banking and cryptocurrency platform providing secure, fast, and transparent financial services to users worldwide.</p>
+                <div class="about-check-item">
+                    <div class="about-check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div class="fw-semibold">Secure Transactions</div>
+                        <div class="text-muted" style="font-size:0.85rem;">End-to-end encrypted with military-grade security protocols.</div>
+                    </div>
+                </div>
+                <div class="about-check-item">
+                    <div class="about-check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div class="fw-semibold">Real-time Tracking</div>
+                        <div class="text-muted" style="font-size:0.85rem;">Monitor all your transactions live with instant notifications.</div>
+                    </div>
+                </div>
+                <div class="about-check-item">
+                    <div class="about-check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div class="fw-semibold">Multi-currency Support</div>
+                        <div class="text-muted" style="font-size:0.85rem;">Trade 20+ cryptocurrencies and fiat currencies seamlessly.</div>
+                    </div>
+                </div>
+                <div class="about-check-item">
+                    <div class="about-check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div class="fw-semibold">Instant Transfers</div>
+                        <div class="text-muted" style="font-size:0.85rem;">Send money globally in seconds with zero delays.</div>
+                    </div>
+                </div>
+                <a asp-controller="Home" asp-action="Register" class="btn-about mt-4">
+                    <i class="fas fa-arrow-right me-2"></i>Start Your Journey
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .services-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        position: relative; overflow: hidden;
+    }
+    .services-section::before {
+        content: ''; position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 70% 50%, rgba(6,182,212,0.1) 0%, transparent 60%);
+    }
+    .service-card {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px; padding: 36px 28px;
+        backdrop-filter: blur(10px);
+        transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .service-card::before {
+        content: ''; position: absolute; inset: 0; border-radius: 20px;
+        background: linear-gradient(135deg, rgba(79,70,229,0.15), rgba(6,182,212,0.05));
+        opacity: 0; transition: opacity 0.4s ease;
+    }
+    .service-card:hover { transform: translateY(-10px); border-color: rgba(79,70,229,0.4); box-shadow: 0 20px 60px rgba(79,70,229,0.2); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+        width: 68px; height: 68px; border-radius: 18px;
+        background: linear-gradient(135deg, rgba(79,70,229,0.3), rgba(6,182,212,0.2));
+        border: 1px solid rgba(79,70,229,0.3);
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 22px; transition: all 0.4s ease;
+    }
+    .service-card:hover .service-icon {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        border-color: transparent; transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 8px 25px rgba(79,70,229,0.5);
+    }
+    .service-icon img { width: 36px; filter: brightness(0) invert(1); }
+    .service-card h5 { color: #f1f5f9; font-weight: 700; margin-bottom: 10px; }
+    .service-card p { color: #94a3b8; font-size: 0.9rem; line-height: 1.7; margin: 0; }
+    .service-arrow {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: #4f46e5; font-size: 0.85rem; font-weight: 600;
+        margin-top: 16px; text-decoration: none; opacity: 0;
+        transform: translateX(-10px); transition: all 0.3s ease;
+    }
+    .service-card:hover .service-arrow { opacity: 1; transform: translateX(0); }
+</style>
+
+<div class="services-section" id="services">
+    <div class="container position-relative" style="z-index:2;">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">Our Services</span>
+            <h2 class="display-6 fw-bold text-white mt-3">What We Offer</h2>
+            <p class="mt-2" style="color:#94a3b8;max-width:500px;margin:auto;">Comprehensive crypto services designed to make your financial journey seamless and profitable.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-card h-100">
+                    <div class="service-icon"><img src="~/img/icon-2.png" alt="" /></div>
+                    <h5>Currency Wallet</h5>
+                    <p>Store and manage your digital currencies in one secure place with full control and visibility.</p>
+                    <a href="#" class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-card h-100">
+                    <div class="service-icon"><img src="~/img/icon-3.png" alt="" /></div>
+                    <h5>Currency Exchange</h5>
+                    <p>Exchange between multiple currencies at the most competitive rates instantly and securely.</p>
+                    <a href="#" class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-card h-100">
+                    <div class="service-icon"><img src="~/img/icon-4.png" alt="" /></div>
+                    <h5>Bitcoin Investment</h5>
+                    <p>Invest in Bitcoin and top cryptocurrencies with confidence using our smart investment tools.</p>
+                    <a href="#" class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-card h-100">
+                    <div class="service-icon"><img src="~/img/icon-5.png" alt="" /></div>
+                    <h5>Token Sale</h5>
+                    <p>Participate in token sales and ICOs directly from your CryptoCoin account with ease.</p>
+                    <a href="#" class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="service-card h-100">
+                    <div class="service-icon"><img src="~/img/icon-6.png" alt="" /></div>
+                    <h5>Secure Payments</h5>
+                    <p>Send and receive payments globally with end-to-end encryption and instant confirmation.</p>
+                    <a href="#" class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                <div class="service-card h-100">
+                    <div class="service-icon"><img src="~/img/icon-7.png" alt="" /></div>
+                    <h5>Transaction History</h5>
+                    <p>Track all your transactions in real-time with detailed reports and analytics dashboard.</p>
+                    <a href="#" class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stats-section { padding: 80px 0; background: #f8faff; }
+    .stat-card {
+        background: #fff; border-radius: 20px; padding: 36px 24px; text-align: center;
+        border: 1px solid rgba(79,70,229,0.08);
+        transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .stat-card::after {
+        content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+        background: linear-gradient(90deg, #4f46e5, #06b6d4);
+        transform: scaleX(0); transition: transform 0.4s ease;
+    }
+    .stat-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(79,70,229,0.12); }
+    .stat-card:hover::after { transform: scaleX(1); }
+    .stat-icon {
+        width: 70px; height: 70px; border-radius: 50%;
+        background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(6,182,212,0.1));
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 20px; font-size: 1.8rem; color: #4f46e5;
+        transition: all 0.3s;
+    }
+    .stat-card:hover .stat-icon { background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #fff; }
+    .stat-num { font-size: 2.4rem; font-weight: 800; color: #0f172a; line-height: 1; }
+    .stat-label { color: #64748b; font-size: 0.9rem; margin-top: 6px; }
+
+    .payments-section { padding: 80px 0; background: #fff; }
+    .payment-logo {
+        background: #f8faff; border-radius: 16px; padding: 24px;
+        display: flex; align-items: center; justify-content: center;
+        border: 1px solid rgba(79,70,229,0.06);
+        transition: all 0.3s ease;
+    }
+    .payment-logo:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(79,70,229,0.1); border-color: rgba(79,70,229,0.2); }
+    .payment-logo img { max-height: 55px; filter: grayscale(40%); transition: filter 0.3s; }
+    .payment-logo:hover img { filter: grayscale(0%); }
+
+    .cta-section { padding: 80px 0; background: #f8faff; }
+    .cta-box {
+        background: linear-gradient(135deg, #0f172a, #1e1b4b);
+        border-radius: 28px; padding: 70px 50px; text-align: center;
+        position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+        content: ''; position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 30% 50%, rgba(79,70,229,0.3) 0%, transparent 60%),
+                    radial-gradient(ellipse at 70% 50%, rgba(6,182,212,0.2) 0%, transparent 60%);
+    }
+    .btn-cta-primary {
+        background: linear-gradient(135deg, #f59e0b, #ef4444);
+        border: none; color: #fff; padding: 16px 40px; border-radius: 50px;
+        font-weight: 700; font-size: 1rem;
+        box-shadow: 0 8px 25px rgba(245,158,11,0.4);
+        transition: all 0.3s; text-decoration: none; display: inline-block;
+    }
+    .btn-cta-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 35px rgba(245,158,11,0.55); color: #fff; }
+    .btn-cta-outline {
+        border: 2px solid rgba(255,255,255,0.3); color: #fff; padding: 16px 40px;
+        border-radius: 50px; font-weight: 600; font-size: 1rem;
+        background: rgba(255,255,255,0.05);
+        transition: all 0.3s; text-decoration: none; display: inline-block;
+    }
+    .btn-cta-outline:hover { background: rgba(255,255,255,0.15); color: #fff; transform: translateY(-3px); }
+</style>
+
+<!-- Stats -->
+<div class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-num">50K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="stat-num">1M+</div>
+                    <div class="stat-label">Transactions</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                    <div class="stat-num">20+</div>
+                    <div class="stat-label">Currencies</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                    <div class="stat-num">100+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Methods -->
+<div class="payments-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">Payment Methods</span>
+            <h2 class="display-6 fw-bold mt-3">We Accept All Major Payments</h2>
+        </div>
+        <div class="row g-4 justify-content-center" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-6 col-md-3"><div class="payment-logo"><img src="~/img/payment-1.png" alt="Payment 1" /></div></div>
+            <div class="col-6 col-md-3"><div class="payment-logo"><img src="~/img/payment-2.png" alt="Payment 2" /></div></div>
+            <div class="col-6 col-md-3"><div class="payment-logo"><img src="~/img/payment-3.png" alt="Payment 3" /></div></div>
+            <div class="col-6 col-md-3"><div class="payment-logo"><img src="~/img/payment-4.png" alt="Payment 4" /></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+    <div class="container">
+        <div class="cta-box" data-aos="zoom-in">
+            <div class="position-relative" style="z-index:2;">
+                <span class="section-badge mb-4 d-inline-block">Get Started Today</span>
+                <h2 class="display-5 fw-bold text-white mb-3">Ready to Start Trading?</h2>
+                <p class="mb-5" style="color:#94a3b8;max-width:500px;margin:auto auto 2rem;">Join thousands of users who trust CryptoCoin for their digital currency needs.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center">
+                    <a asp-controller="Home" asp-action="Register" class="btn-cta-primary">
+                        <i class="fas fa-rocket me-2"></i>Create Free Account
+                    </a>
+                    <a asp-controller="Home" asp-action="Login" class="btn-cta-outline">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Generate floating particles in hero
+    (function () {
+        var container = document.getElementById('particles');
+        if (!container) return;
+        for (var i = 0; i < 18; i++) {
+            var p = document.createElement('div');
+            p.className = 'particle';
+            var size = Math.random() * 60 + 20;
+            p.style.cssText = [
+                'width:' + size + 'px',
+                'height:' + size + 'px',
+                'left:' + Math.random() * 100 + '%',
+                'animation-duration:' + (Math.random() * 15 + 10) + 's',
+                'animation-delay:' + (Math.random() * 10) + 's'
+            ].join(';');
+            container.appendChild(p);
+        }
+    })();
+</script>
