@@ -16,11 +16,11 @@ builder.Services.AddSession();
 var app = builder.Build();
 app.UseSession();
 
-// Auto migrate database on startup
+// Auto create database tables on startup
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<Mydbcontext>();
-    db.Database.Migrate();
+    db.Database.EnsureCreated();
 }
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
