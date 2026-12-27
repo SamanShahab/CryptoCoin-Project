@@ -1,0 +1,43 @@
+@model List<WebApplication1.Models.UsersModel>
+@{
+    Layout = "MainLayout";
+    ViewBag.Title = "All Users";
+}
+
+<div class="page-header">
+    <h4>All Users</h4>
+    <p>List of all registered accounts</p>
+</div>
+
+<div style="background:#fff; border-radius:16px; border:1px solid #e2e8f0; overflow:hidden;">
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f8faff;">
+                <th style="padding:14px 20px; text-align:left; font-size:.75rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.5px;">#</th>
+                <th style="padding:14px 20px; text-align:left; font-size:.75rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.5px;">Name</th>
+                <th style="padding:14px 20px; text-align:left; font-size:.75rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.5px;">Email</th>
+                <th style="padding:14px 20px; text-align:left; font-size:.75rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.5px;">Account Number</th>
+                <th style="padding:14px 20px; text-align:left; font-size:.75rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.5px;">Balance</th>
+                <th style="padding:14px 20px; text-align:left; font-size:.75rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.5px;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var u = Model[i];
+                <tr style="border-top:1px solid #f1f5f9;">
+                    <td style="padding:14px 20px; color:#94a3b8; font-size:.85rem;">@(i + 1)</td>
+                    <td style="padding:14px 20px; font-weight:600; color:#1e293b;">@u.Name</td>
+                    <td style="padding:14px 20px; color:#475569; font-size:.88rem;">@u.Email</td>
+                    <td style="padding:14px 20px;">
+                        <span style="background:#ede9fe; color:#4f46e5; padding:4px 12px; border-radius:20px; font-size:.82rem; font-weight:600; font-family:monospace;">@u.AccountNumber</span>
+                    </td>
+                    <td style="padding:14px 20px; font-weight:600; color:#10b981;">$@u.Balance</td>
+                    <td style="padding:14px 20px;">
+                        <span style="background:@(u.Status == "Admin" ? "#fef3c7" : "#f0fdf4"); color:@(u.Status == "Admin" ? "#d97706" : "#16a34a"); padding:4px 12px; border-radius:20px; font-size:.78rem; font-weight:600;">@u.Status</span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

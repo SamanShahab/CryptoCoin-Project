@@ -42,6 +42,12 @@ namespace WebApplication1.Controllers
             return Json(user);
         }
 
+		public IActionResult Users()
+		{
+			var users = db.Users.ToList();
+			return View(users);
+		}
+
 		public IActionResult AddBalance()
 		{
 			return View();
