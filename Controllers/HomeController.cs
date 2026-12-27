@@ -77,12 +77,14 @@ namespace WebApplication1.Controllers
                     var passhasher = new PasswordHasher<UsersModel>();
                     var hashpass = passhasher.HashPassword(user, user.Password);
                     user.AccountNumber = GenerateUniqueAccountNumber();
-                    email.SendEmail(user.Email, "My Bank Account Num", user.AccountNumber);
-                    var phone = "+92" + user.Contact;
-                    sms.SendSms(phone, $"My Bank Account Num {user.AccountNumber}");
+                    try { email.SendEmail(user.Email, "My Bank Account Num", user.AccountNumber); } catch { }
+                    try { 
+                        var phone = "+92" + user.Contact;
+                        sms.SendSms(phone, $"My Bank Account Num {user.AccountNumber}");
+                        user.Contact = phone;
+                    } catch { }
                     user.Password = hashpass;
-                    user.Status = "Admin";
-                    user.Contact = phone;
+                    user.Status = "User";
                     user.Balance = 0;
                     db.Users.Add(user);
                     db.SaveChanges();
