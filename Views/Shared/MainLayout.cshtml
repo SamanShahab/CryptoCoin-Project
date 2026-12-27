@@ -1,247 +1,276 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewBag.Title - CryptoCoin</title>
-
     <link rel="icon" href="~/assets/img/kaiadmin/favicon.ico" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --sidebar-w: 260px;
+            --header-h: 70px;
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --dark2: #1e1b4b;
+            --card-bg: #fff;
+            --body-bg: #f1f5f9;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',sans-serif; background:var(--body-bg); color:var(--text); overflow-x:hidden; }
 
-    <!-- Font Awesome & Simple Line Icons via CDN (reliable) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/css/simple-line-icons.min.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        /* ── Sidebar ── */
+        .cc-sidebar {
+            position:fixed; top:0; left:0; bottom:0;
+            width:var(--sidebar-w); background:var(--dark);
+            z-index:1000; display:flex; flex-direction:column;
+            transition:transform .3s ease;
+        }
+        .cc-sidebar.collapsed { transform:translateX(-100%); }
+        .sidebar-brand {
+            height:var(--header-h); display:flex; align-items:center;
+            padding:0 24px; border-bottom:1px solid rgba(255,255,255,.06);
+            gap:12px; text-decoration:none;
+        }
+        .sidebar-brand img { width:36px; }
+        .sidebar-brand span { font-size:1.2rem; font-weight:800; color:#fff; }
+        .sidebar-nav { flex:1; overflow-y:auto; padding:20px 12px; }
+        .sidebar-nav::-webkit-scrollbar { width:4px; }
+        .sidebar-nav::-webkit-scrollbar-track { background:transparent; }
+        .sidebar-nav::-webkit-scrollbar-thumb { background:rgba(255,255,255,.1); border-radius:2px; }
+        .nav-label { font-size:.68rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#475569; padding:16px 12px 8px; }
+        .nav-link-item {
+            display:flex; align-items:center; gap:12px;
+            padding:11px 14px; border-radius:12px; margin-bottom:4px;
+            color:#94a3b8; text-decoration:none; font-size:.9rem; font-weight:500;
+            transition:all .25s ease; position:relative;
+        }
+        .nav-link-item i { width:20px; text-align:center; font-size:.95rem; }
+        .nav-link-item:hover { background:rgba(255,255,255,.06); color:#fff; }
+        .nav-link-item.active { background:linear-gradient(135deg,rgba(79,70,229,.3),rgba(6,182,212,.15)); color:#fff; }
+        .nav-link-item.active::before { content:''; position:absolute; left:0; top:20%; bottom:20%; width:3px; background:linear-gradient(180deg,#4f46e5,#06b6d4); border-radius:0 3px 3px 0; }
+        .nav-link-item.danger:hover { background:rgba(239,68,68,.1); color:#f87171; }
+        .sidebar-footer { padding:16px 12px; border-top:1px solid rgba(255,255,255,.06); }
+        .user-mini { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.04); }
+        .user-mini-avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#4f46e5,#06b6d4); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:.9rem; flex-shrink:0; }
+        .user-mini-name { font-size:.85rem; font-weight:600; color:#f1f5f9; line-height:1.2; }
+        .user-mini-role { font-size:.72rem; color:#64748b; }
 
-    <!-- Dashboard CSS -->
-    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/assets/css/plugins.min.css" />
-    <link rel="stylesheet" href="~/assets/css/kaiadmin.min.css" />
-    <link rel="stylesheet" href="~/assets/css/demo.css" />
+        /* ── Header ── */
+        .cc-header {
+            position:fixed; top:0; left:var(--sidebar-w); right:0;
+            height:var(--header-h); background:rgba(255,255,255,.95);
+            backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
+            display:flex; align-items:center; padding:0 28px;
+            z-index:999; gap:16px; transition:left .3s ease;
+        }
+        .cc-header.full { left:0; }
+        .header-toggle { width:38px; height:38px; border-radius:10px; border:1px solid var(--border); background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--muted); transition:all .2s; }
+        .header-toggle:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .header-search { flex:1; max-width:320px; position:relative; }
+        .header-search input { width:100%; background:#f8faff; border:1px solid var(--border); border-radius:10px; padding:9px 16px 9px 40px; font-size:.88rem; outline:none; transition:all .3s; }
+        .header-search input:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(79,70,229,.1); }
+        .header-search i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:.85rem; }
+        .header-right { margin-left:auto; display:flex; align-items:center; gap:8px; }
+        .header-icon-btn { width:40px; height:40px; border-radius:10px; border:1px solid var(--border); background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--muted); transition:all .2s; position:relative; text-decoration:none; }
+        .header-icon-btn:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .notif-badge { position:absolute; top:6px; right:6px; width:8px; height:8px; background:#ef4444; border-radius:50%; border:2px solid #fff; }
+        .header-profile { display:flex; align-items:center; gap:10px; padding:6px 14px 6px 6px; border-radius:12px; border:1px solid var(--border); background:#fff; cursor:pointer; transition:all .2s; text-decoration:none; }
+        .header-profile:hover { border-color:var(--primary); box-shadow:0 0 0 3px rgba(79,70,229,.08); }
+        .profile-avatar { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#4f46e5,#06b6d4); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:.85rem; }
+        .profile-name { font-size:.85rem; font-weight:600; color:var(--text); }
+        .profile-role { font-size:.72rem; color:var(--muted); }
+
+        /* ── Main Content ── */
+        .cc-main { margin-left:var(--sidebar-w); margin-top:var(--header-h); min-height:calc(100vh - var(--header-h)); padding:28px; transition:margin-left .3s ease; }
+        .cc-main.full { margin-left:0; }
+
+        /* ── Page Header ── */
+        .page-header { margin-bottom:28px; }
+        .page-header h4 { font-size:1.4rem; font-weight:800; color:var(--text); margin:0; }
+        .page-header p { color:var(--muted); font-size:.88rem; margin:4px 0 0; }
+
+        /* ── Stat Cards ── */
+        .stat-card { background:var(--card-bg); border-radius:20px; padding:24px; border:1px solid var(--border); transition:all .35s; position:relative; overflow:hidden; }
+        .stat-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--primary),var(--accent)); transform:scaleX(0); transition:transform .35s; }
+        .stat-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(79,70,229,.1); }
+        .stat-card:hover::after { transform:scaleX(1); }
+        .stat-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:16px; }
+        .stat-icon.blue { background:linear-gradient(135deg,rgba(79,70,229,.12),rgba(6,182,212,.08)); color:#4f46e5; }
+        .stat-icon.green { background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(5,150,105,.08)); color:#10b981; }
+        .stat-icon.orange { background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(217,119,6,.08)); color:#f59e0b; }
+        .stat-icon.purple { background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(109,40,217,.08)); color:#8b5cf6; }
+        .stat-label { font-size:.78rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+        .stat-value { font-size:1.6rem; font-weight:800; color:var(--text); line-height:1; }
+        .stat-sub { font-size:.78rem; color:var(--muted); margin-top:6px; }
+        .stat-trend { display:inline-flex; align-items:center; gap:4px; font-size:.75rem; font-weight:600; padding:3px 8px; border-radius:50px; }
+        .stat-trend.up { background:rgba(16,185,129,.1); color:#10b981; }
+        .stat-trend.neutral { background:rgba(100,116,139,.1); color:#64748b; }
+
+        /* ── Table Card ── */
+        .table-card { background:var(--card-bg); border-radius:20px; border:1px solid var(--border); overflow:hidden; }
+        .table-card-header { padding:20px 24px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+        .table-card-header h6 { font-size:1rem; font-weight:700; margin:0; }
+        .btn-primary-sm { background:linear-gradient(135deg,#4f46e5,#06b6d4); border:none; color:#fff; padding:9px 20px; border-radius:10px; font-size:.85rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:all .3s; }
+        .btn-primary-sm:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(79,70,229,.35); color:#fff; }
+        .cc-table { width:100%; border-collapse:collapse; }
+        .cc-table thead th { padding:12px 20px; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); background:#f8faff; border-bottom:1px solid var(--border); }
+        .cc-table tbody tr { border-bottom:1px solid #f1f5f9; transition:background .2s; }
+        .cc-table tbody tr:last-child { border-bottom:none; }
+        .cc-table tbody tr:hover { background:#f8faff; }
+        .cc-table tbody td { padding:14px 20px; font-size:.88rem; color:var(--text); vertical-align:middle; }
+        .acc-num { font-family:monospace; font-size:.82rem; background:#f1f5f9; padding:4px 10px; border-radius:6px; color:#475569; }
+        .bank-badge { display:inline-flex; align-items:center; gap:6px; font-weight:600; }
+        .bank-dot { width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg,#4f46e5,#06b6d4); }
+        .amount-pill { font-weight:700; color:#ef4444; }
+        .amount-pill.credit { color:#10b981; }
+        .date-text { color:var(--muted); font-size:.82rem; }
+        .empty-state { text-align:center; padding:60px 20px; }
+        .empty-state i { font-size:3rem; color:#cbd5e1; margin-bottom:16px; }
+        .empty-state p { color:var(--muted); font-size:.9rem; }
+
+        /* ── Footer ── */
+        .cc-footer { margin-left:var(--sidebar-w); padding:20px 28px; border-top:1px solid var(--border); font-size:.82rem; color:var(--muted); background:#fff; transition:margin-left .3s; }
+        .cc-footer.full { margin-left:0; }
+
+        /* ── Overlay for mobile ── */
+        .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:999; }
+        .sidebar-overlay.show { display:block; }
+
+        @@media(max-width:991px) {
+            .cc-sidebar { transform:translateX(-100%); }
+            .cc-sidebar.open { transform:translateX(0); }
+            .cc-header { left:0 !important; }
+            .cc-main { margin-left:0 !important; }
+            .cc-footer { margin-left:0 !important; }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Sidebar -->
-    <div class="sidebar" data-background-color="dark">
-        <div class="sidebar-logo">
-            <div class="logo-header" data-background-color="dark">
-                <a asp-controller="Main" asp-action="Index" class="logo">
-                    <img src="~/assets/img/kaiadmin/logo_light.svg" alt="CryptoCoin" class="navbar-brand" height="20" />
-                </a>
-                <div class="nav-toggle">
-                    <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
-                    <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
-                </div>
-                <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
-            </div>
-        </div>
-        <div class="sidebar-wrapper scrollbar scrollbar-inner">
-            <div class="sidebar-content">
-                <ul class="nav nav-secondary">
-                    <li class="nav-item active">
-                        <a asp-controller="Main" asp-action="Index">
-                            <i class="fas fa-home"></i>
-                            <p>Dashboard</p>
-                        </a>
-                    </li>
-                    <li class="nav-section">
-                        <span class="sidebar-mini-icon"><i class="fa fa-ellipsis-h"></i></span>
-                        <h4 class="text-section">Menu</h4>
-                    </li>
-                    @if (Context.Session.GetString("status") == "Admin")
-                    {
-                        <li class="nav-item">
-                            <a asp-controller="Admin" asp-action="AddBalance">
-                                <i class="fas fa-plus-circle"></i>
-                                <p>Add Balance</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="Admin" asp-action="Index">
-                                <i class="fas fa-users"></i>
-                                <p>All Users</p>
-                            </a>
-                        </li>
-                    }
-                    else
-                    {
-                        <li class="nav-item">
-                            <a asp-controller="Main" asp-action="NewTransaction">
-                                <i class="fas fa-exchange-alt"></i>
-                                <p>New Transaction</p>
-                            </a>
-                        </li>
-                    }
-                    <li class="nav-item">
-                        <a asp-controller="Home" asp-action="Logout">
-                            <i class="fas fa-sign-out-alt"></i>
-                            <p>Logout</p>
-                        </a>
-                    </li>
-                </ul>
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="cc-sidebar" id="ccSidebar">
+    <a asp-controller="Main" asp-action="Index" class="sidebar-brand">
+        <img src="~/img/icon-1.png" alt="CryptoCoin" />
+        <span>CryptoCoin</span>
+    </a>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a asp-controller="Main" asp-action="Index" class="nav-link-item @(ViewBag.Title == "Dashboard" ? "active" : "")">
+            <i class="fas fa-th-large"></i> Dashboard
+        </a>
+
+        @if (Context.Session.GetString("status") == "Admin")
+        {
+            <div class="nav-label">Admin</div>
+            <a asp-controller="Admin" asp-action="AddBalance" class="nav-link-item">
+                <i class="fas fa-plus-circle"></i> Add Balance
+            </a>
+            <a asp-controller="Admin" asp-action="Index" class="nav-link-item">
+                <i class="fas fa-users"></i> All Users
+            </a>
+        }
+        else
+        {
+            <div class="nav-label">Transactions</div>
+            <a asp-controller="Main" asp-action="NewTransaction" class="nav-link-item @(ViewBag.Title == "New Transaction" ? "active" : "")">
+                <i class="fas fa-paper-plane"></i> Send Money
+            </a>
+        }
+
+        <div class="nav-label">Account</div>
+        <a asp-controller="Home" asp-action="Logout" class="nav-link-item danger">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-mini">
+            <div class="user-mini-avatar">@(Context.Session.GetString("username")?.Substring(0,1).ToUpper())</div>
+            <div>
+                <div class="user-mini-name">@Context.Session.GetString("username")</div>
+                <div class="user-mini-role">@Context.Session.GetString("status")</div>
             </div>
         </div>
     </div>
-    <!-- End Sidebar -->
+</aside>
 
-    <div class="main-panel">
-        <div class="main-header">
-            <div class="main-header-logo">
-                <div class="logo-header" data-background-color="dark">
-                    <a asp-controller="Main" asp-action="Index" class="logo">
-                        <img src="~/assets/img/kaiadmin/logo_light.svg" alt="CryptoCoin" class="navbar-brand" height="20" />
-                    </a>
-                    <div class="nav-toggle">
-                        <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
-                        <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
-                    </div>
-                    <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
-                </div>
-            </div>
-
-            <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
-                <div class="container-fluid">
-
-                    <!-- Search bar -->
-                    <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                                <button type="button" class="btn btn-search pe-1">
-                                    <i class="fa fa-search search-icon"></i>
-                                </button>
-                            </div>
-                            <input type="text" placeholder="Search ..." class="form-control" />
-                        </div>
-                    </nav>
-
-                    <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
-
-                        <!-- Notifications -->
-                        <li class="nav-item topbar-icon dropdown hidden-caret">
-                            <a class="nav-link dropdown-toggle" href="#" id="notifDropdown"
-                               role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fa fa-bell"></i>
-                                <span class="notification">3</span>
-                            </a>
-                            <ul class="dropdown-menu notif-box animated fadeIn" aria-labelledby="notifDropdown">
-                                <li>
-                                    <div class="dropdown-title">You have 3 notifications</div>
-                                </li>
-                                <li>
-                                    <div class="notif-scroll scrollbar-outer">
-                                        <div class="notif-center">
-                                            <a href="#">
-                                                <div class="notif-icon notif-primary"><i class="fa fa-user-plus"></i></div>
-                                                <div class="notif-content">
-                                                    <span class="block">Welcome to CryptoCoin!</span>
-                                                    <span class="time">Just now</span>
-                                                </div>
-                                            </a>
-                                            <a href="#">
-                                                <div class="notif-icon notif-success"><i class="fa fa-check"></i></div>
-                                                <div class="notif-content">
-                                                    <span class="block">Account verified</span>
-                                                    <span class="time">1 hour ago</span>
-                                                </div>
-                                            </a>
-                                            <a href="#">
-                                                <div class="notif-icon notif-warning"><i class="fa fa-coins"></i></div>
-                                                <div class="notif-content">
-                                                    <span class="block">Check your balance</span>
-                                                    <span class="time">2 hours ago</span>
-                                                </div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </li>
-
-                        <!-- Profile dropdown -->
-                        <li class="nav-item topbar-user dropdown hidden-caret">
-                            <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown"
-                               href="#" aria-expanded="false">
-                                <div class="avatar-sm">
-                                    <img src="~/assets/img/profile.jpg" alt="profile" class="avatar-img rounded-circle" />
-                                </div>
-                                <span class="profile-username">
-                                    <span class="op-7">Hi,</span>
-                                    <span class="fw-bold">@Context.Session.GetString("username")</span>
-                                </span>
-                            </a>
-                            <ul class="dropdown-menu dropdown-user animated fadeIn">
-                                <div class="dropdown-user-scroll scrollbar-outer">
-                                    <li>
-                                        <div class="user-box">
-                                            <div class="avatar-lg">
-                                                <img src="~/assets/img/profile.jpg" alt="profile" class="avatar-img rounded" />
-                                            </div>
-                                            <div class="u-text">
-                                                <h4>@Context.Session.GetString("username")</h4>
-                                                <p class="text-muted">@Context.Session.GetString("useremail")</p>
-                                                <a asp-controller="Main" asp-action="Index" class="btn btn-xs btn-secondary btn-sm">View Dashboard</a>
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item" asp-controller="Main" asp-action="Index">
-                                            <i class="fas fa-tachometer-alt me-2"></i>My Dashboard
-                                        </a>
-                                        @if (Context.Session.GetString("status") == "Admin")
-                                        {
-                                            <a class="dropdown-item" asp-controller="Admin" asp-action="Index">
-                                                <i class="fas fa-users me-2"></i>Manage Users
-                                            </a>
-                                        }
-                                        else
-                                        {
-                                            <a class="dropdown-item" asp-controller="Main" asp-action="NewTransaction">
-                                                <i class="fas fa-exchange-alt me-2"></i>New Transaction
-                                            </a>
-                                        }
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="Logout">
-                                            <i class="fas fa-sign-out-alt me-2"></i>Logout
-                                        </a>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li>
-
-                    </ul>
-                </div>
-            </nav>
-        </div>
-
-        <!-- Page Content -->
-        <div class="container-fluid" style="margin-top:80px; padding-bottom:30px;">
-            @RenderBody()
-        </div>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="container-fluid d-flex justify-content-between">
-                <div class="copyright">&copy; @DateTime.Now.Year CryptoCoin. All rights reserved.</div>
-            </div>
-        </footer>
+<!-- Header -->
+<header class="cc-header" id="ccHeader">
+    <button class="header-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    <div class="header-search d-none d-md-block">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search transactions..." />
     </div>
-    <!-- End Main Panel -->
+    <div class="header-right">
+        <a href="#" class="header-icon-btn">
+            <i class="fas fa-bell"></i>
+            <span class="notif-badge"></span>
+        </a>
+        <a href="#" class="header-icon-btn d-none d-sm-flex">
+            <i class="fas fa-cog"></i>
+        </a>
+        <a asp-controller="Home" asp-action="Logout" class="header-profile">
+            <div class="profile-avatar">@(Context.Session.GetString("username")?.Substring(0,1).ToUpper())</div>
+            <div class="d-none d-sm-block">
+                <div class="profile-name">@Context.Session.GetString("username")</div>
+                <div class="profile-role">@Context.Session.GetString("status")</div>
+            </div>
+        </a>
+    </div>
+</header>
 
-    <!-- Core JS -->
-    <script src="~/assets/js/core/jquery-3.7.1.min.js"></script>
-    <script src="~/assets/js/core/popper.min.js"></script>
-    <script src="~/assets/js/core/bootstrap.min.js"></script>
-    <script src="~/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
-    <script src="~/assets/js/plugin/chart.js/chart.min.js"></script>
-    <script src="~/assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
-    <script src="~/assets/js/plugin/chart-circle/circles.min.js"></script>
-    <script src="~/assets/js/plugin/datatables/datatables.min.js"></script>
-    <script src="~/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
-    <script src="~/assets/js/plugin/jsvectormap/jsvectormap.min.js"></script>
-    <script src="~/assets/js/plugin/jsvectormap/world.js"></script>
-    <script src="~/assets/js/plugin/sweetalert/sweetalert.min.js"></script>
-    <script src="~/assets/js/kaiadmin.min.js"></script>
-    @RenderSection("Scripts", required: false)
+<!-- Main Content -->
+<main class="cc-main" id="ccMain">
+    @RenderBody()
+</main>
+
+<footer class="cc-footer" id="ccFooter">
+    &copy; @DateTime.Now.Year CryptoCoin &mdash; All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+@RenderSection("Scripts", required: false)
+<script>
+    var sidebar = document.getElementById('ccSidebar');
+    var header = document.getElementById('ccHeader');
+    var main = document.getElementById('ccMain');
+    var footer = document.getElementById('ccFooter');
+    var overlay = document.getElementById('sidebarOverlay');
+    var collapsed = false;
+
+    document.getElementById('sidebarToggle').addEventListener('click', function () {
+        if (window.innerWidth <= 991) {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        } else {
+            collapsed = !collapsed;
+            if (collapsed) {
+                sidebar.classList.add('collapsed');
+                header.classList.add('full');
+                main.classList.add('full');
+                footer.classList.add('full');
+            } else {
+                sidebar.classList.remove('collapsed');
+                header.classList.remove('full');
+                main.classList.remove('full');
+                footer.classList.remove('full');
+            }
+        }
+    });
+    overlay.addEventListener('click', function () {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+    });
+</script>
 </body>
 </html>

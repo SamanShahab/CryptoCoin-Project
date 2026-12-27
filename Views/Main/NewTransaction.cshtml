@@ -1,115 +1,144 @@
-﻿
+@model WebApplication1.Models.TransactionModel
 @{
     Layout = "MainLayout";
+    ViewBag.Title = "New Transaction";
 }
+<style>
+.tx-card { background:#fff; border-radius:20px; border:1px solid #e2e8f0; overflow:hidden; max-width:680px; margin:auto; }
+.tx-card-top { background:linear-gradient(135deg,#0f172a,#1e1b4b); padding:32px 36px; position:relative; overflow:hidden; }
+.tx-card-top::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 20% 50%,rgba(79,70,229,.3) 0%,transparent 55%); }
+.tx-card-top h5 { color:#fff; font-weight:800; font-size:1.3rem; margin:0; position:relative; z-index:1; }
+.tx-card-top p { color:#94a3b8; font-size:.88rem; margin:6px 0 0; position:relative; z-index:1; }
+.tx-card-body { padding:32px 36px; }
+.tx-field { margin-bottom:20px; }
+.tx-label { font-size:.78rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; display:block; }
+.tx-input { width:100%; background:#f8faff; border:1.5px solid #e2e8f0; border-radius:12px; padding:13px 16px 13px 44px; font-size:.92rem; color:#1e293b; outline:none; transition:all .3s; }
+.tx-input:focus { border-color:#4f46e5; background:#fff; box-shadow:0 0 0 3px rgba(79,70,229,.1); }
+.tx-input.is-invalid { border-color:#ef4444; background:#fff5f5; }
+.tx-input-wrap { position:relative; }
+.tx-input-wrap i { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:.9rem; }
+.tx-error { color:#ef4444; font-size:.78rem; margin-top:5px; display:block; }
+.otp-row { display:flex; gap:10px; }
+.otp-row .tx-input-wrap { flex:1; }
+.btn-get-otp { background:linear-gradient(135deg,#4f46e5,#06b6d4); border:none; color:#fff; padding:13px 20px; border-radius:12px; font-weight:600; font-size:.88rem; white-space:nowrap; cursor:pointer; transition:all .3s; display:flex; align-items:center; gap:6px; }
+.btn-get-otp:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(79,70,229,.35); }
+.btn-get-otp:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+.btn-submit { width:100%; background:linear-gradient(135deg,#4f46e5,#06b6d4); border:none; color:#fff; padding:15px; border-radius:12px; font-weight:700; font-size:1rem; cursor:pointer; transition:all .3s; box-shadow:0 8px 25px rgba(79,70,229,.3); display:flex; align-items:center; justify-content:center; gap:8px; }
+.btn-submit:hover { transform:translateY(-2px); box-shadow:0 14px 35px rgba(79,70,229,.45); }
+.otp-status { font-size:.82rem; margin-top:6px; display:none; }
+.otp-status.sent { color:#10b981; display:block; }
+.otp-status.error { color:#ef4444; display:block; }
+.tx-divider { border:none; border-top:1px solid #f1f5f9; margin:24px 0; }
+.balance-info { background:linear-gradient(135deg,rgba(79,70,229,.06),rgba(6,182,212,.04)); border:1px solid rgba(79,70,229,.1); border-radius:12px; padding:14px 18px; margin-bottom:24px; display:flex; align-items:center; gap:12px; }
+.balance-info i { color:#4f46e5; font-size:1.1rem; }
+.balance-info span { font-size:.88rem; color:#475569; }
+.balance-info strong { color:#4f46e5; }
+</style>
 
-@model WebApplication1.Models.TransactionModel
-<div class="container">
-    <div class="page-inner">
-        <div class="page-header">
-            <h3 class="fw-bold mb-3">Forms</h3>
-            <ul class="breadcrumbs mb-3">
-                <li class="nav-home">
-                    <a href="#">
-                        <i class="icon-home"></i>
-                    </a>
-                </li>
-                <li class="separator">
-                    <i class="icon-arrow-right"></i>
-                </li>
-                <li class="nav-item">
-                    <a href="#">Forms</a>
-                </li>
-                <li class="separator">
-                    <i class="icon-arrow-right"></i>
-                </li>
-                <li class="nav-item">
-                    <a href="#">Basic Form</a>
-                </li>
-            </ul>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div class="card-title">Form Elements</div>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-12 col-lg-12">
-                                <form asp-controller="main" asp-action="NewTransaction" method="post">
-                                    <div class="form-group">
-                                        <label for="BankName">Bank Name</label>
-                                        <input asp-for="BankName" class="form-control" id="email2" placeholder="Enter Your Bank Name">
-                                        <span asp-validation-for="BankName" class="text-danger"></span>
-                                        <small id="emailHelp2" class="form-text text-muted"></small>
-                                    </div>
+<div class="page-header">
+    <h4>Send Money</h4>
+    <p>Transfer funds securely to any account</p>
+</div>
 
-                                    <div class="form-group">
-                                        <label for="email2">Account Number</label>
-                                        <input asp-for="AccountNumber" class="form-control" id="email2" placeholder="Enter Account">
-                                        <span asp-validation-for="AccountNumber"></span>
-                                        <small id="emailHelp2" class="form-text text-muted"></small>
-                                    </div>
+<div class="tx-card">
+    <div class="tx-card-top">
+        <h5><i class="fas fa-paper-plane me-2"></i>New Transaction</h5>
+        <p>Fill in the details below and verify with OTP to complete your transfer.</p>
+    </div>
+    <div class="tx-card-body">
 
-                                    <div class="form-group">
-                                        <label for="Reason">Reason</label>
-                                        <input asp-for="Reason" class="form-control" id="email2" placeholder="Enter Your Reason">
-                                        <span asp-validation-for="Reason"></span>
-                                        <small id="emailHelp2" class="form-text text-muted"></small>
-                                    </div>
+        <form asp-controller="Main" asp-action="NewTransaction" method="post" id="txForm">
 
-                                    <div class="form-group">
-                                        <label for="password">Enter Your Amount</label>
-                                        <input asp-for="Amount" class="form-control" id="password" placeholder="Enter Amount">
-                                        <span asp-validation-for="Amount"></span>
-                                    </div>
-
-                                    <div class="form-group d-flex">
-                                        <input asp-for="Code" class="form-control flex-grow-1 me-2" id="password" placeholder="Enter Code">
-                                      
-                                        <span asp-validation-for="Code"></span>
-                                        
-                                    </div>
-                                    <a class="btn btn-danger" id="Code">Get Code</a>
-                                   
-
-                                    <div class="card-action">
-                                        <button class="btn btn-danger">Credit</button>
-
-                                    </div>
-
-                                </form>
-
-
-                            </div>
-
-
-                        </div>
-                    </div>
-                  
+            <div class="tx-field">
+                <label class="tx-label">Bank Name</label>
+                <div class="tx-input-wrap">
+                    <i class="fas fa-university"></i>
+                    <input asp-for="BankName" class="tx-input" placeholder="e.g. HBL, Meezan, UBL" />
                 </div>
+                <span asp-validation-for="BankName" class="tx-error"></span>
             </div>
-        </div>
+
+            <div class="tx-field">
+                <label class="tx-label">Recipient Account Number</label>
+                <div class="tx-input-wrap">
+                    <i class="fas fa-id-card"></i>
+                    <input asp-for="AccountNumber" class="tx-input" placeholder="12-digit account number" />
+                </div>
+                <span asp-validation-for="AccountNumber" class="tx-error"></span>
+            </div>
+
+            <div class="tx-field">
+                <label class="tx-label">Reason / Description</label>
+                <div class="tx-input-wrap">
+                    <i class="fas fa-tag"></i>
+                    <input asp-for="Reason" class="tx-input" placeholder="e.g. Rent, Salary, Personal" />
+                </div>
+                <span asp-validation-for="Reason" class="tx-error"></span>
+            </div>
+
+            <div class="tx-field">
+                <label class="tx-label">Amount (USD)</label>
+                <div class="tx-input-wrap">
+                    <i class="fas fa-dollar-sign"></i>
+                    <input asp-for="Amount" class="tx-input" placeholder="0.00" type="number" min="1" />
+                </div>
+                <span asp-validation-for="Amount" class="tx-error"></span>
+            </div>
+
+            <hr class="tx-divider" />
+
+            <div class="tx-field">
+                <label class="tx-label">OTP Verification Code</label>
+                <div class="otp-row">
+                    <div class="tx-input-wrap">
+                        <i class="fas fa-shield-alt"></i>
+                        <input asp-for="Code" class="tx-input" placeholder="Enter OTP sent to your phone/email" type="number" />
+                    </div>
+                    <button type="button" class="btn-get-otp" id="getOtpBtn">
+                        <i class="fas fa-sms"></i> Get OTP
+                    </button>
+                </div>
+                <span asp-validation-for="Code" class="tx-error"></span>
+                <div class="otp-status" id="otpStatus"></div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-paper-plane"></i> Confirm & Send Money
+            </button>
+        </form>
     </div>
 </div>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script>
-    $(document).ready(function () {
-        $('#Code').on("click", function (e) {
-            e.preventDefault();
-            $.ajax({
-                url: '@Url.Action("GetCode", "Admin")',
-                type: "post",
-                success: function (a) {
-                    console.log(a);
-                    
-                    
-                },
-                error: function () { }
-            })
-        })
-       
-    })
-</script>
 
+@section Scripts {
+<script>
+document.getElementById('getOtpBtn').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    var status = document.getElementById('otpStatus');
+    status.className = 'otp-status';
+    status.textContent = '';
+
+    fetch('@Url.Action("GetCode", "Admin")', { method: 'POST', headers: { 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || '' } })
+        .then(function (r) { return r.json(); })
+        .then(function () {
+            status.className = 'otp-status sent';
+            status.innerHTML = '<i class="fas fa-check-circle me-1"></i>OTP sent to your registered phone & email!';
+            btn.innerHTML = '<i class="fas fa-redo"></i> Resend OTP';
+            var count = 30;
+            btn.disabled = true;
+            var timer = setInterval(function () {
+                btn.innerHTML = '<i class="fas fa-clock"></i> Resend (' + count + 's)';
+                count--;
+                if (count < 0) { clearInterval(timer); btn.disabled = false; btn.innerHTML = '<i class="fas fa-redo"></i> Resend OTP'; }
+            }, 1000);
+        })
+        .catch(function () {
+            status.className = 'otp-status error';
+            status.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Failed to send OTP. Try again.';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-sms"></i> Get OTP';
+        });
+});
+</script>
+}
