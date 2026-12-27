@@ -25,22 +25,31 @@ namespace WebApplication1.Controllers
         [IgnoreAntiforgeryToken]
         public IActionResult GetCode()
         {
-            var id = HttpContext.Session.GetInt32("userid");
-            var user = db.Users.FirstOrDefault(a=>a.Id == id);
-            var code = new Random().Next(1000,9999);
-            try { sms.SendSms(user.Contact, $"Your OTP code is: {code}"); } catch { }
-            try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch { }
-            TransactionModel tran = new TransactionModel() { 
-            BankName="",
-            AccountNumber=user.AccountNumber,
-            Reason="",
-            Amount=0,
-            Code=code,
-            Date=DateTime.Now,
-            };
-            db.Transaction.Add(tran);
-            db.SaveChanges();
-            return Json(new { success = true });
+            try
+            {
+                var id = HttpContext.Session.GetInt32("userid");
+                var user = db.Users.FirstOrDefault(a => a.Id == id);
+                if (user == null) return Json(new { success = false, error = "Not logged in" });
+                var code = new Random().Next(1000, 9999);
+                try { sms.SendSms(user.Contact, $"Your OTP code is: {code}"); } catch { }
+                try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch { }
+                TransactionModel tran = new TransactionModel()
+                {
+                    BankName = "",
+                    AccountNumber = user.AccountNumber,
+                    Reason = "",
+                    Amount = 0,
+                    Code = code,
+                    Date = DateTime.Now,
+                };
+                db.Transaction.Add(tran);
+                db.SaveChanges();
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, error = ex.Message });
+            }
         }
 
 		public IActionResult Users()
