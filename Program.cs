@@ -20,6 +20,7 @@ app.UseSession();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<Mydbcontext>();
+    db.Database.EnsureDeleted();
     db.Database.EnsureCreated();
 }
 // Configure the HTTP request pipeline.
