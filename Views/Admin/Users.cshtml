@@ -11,8 +11,10 @@
 
 <div class="table-card">
     <div class="table-card-header">
-        <h6><i class="fas fa-users me-2" style="color:#4f46e5;"></i>Registered Users</h6>
-        <span style="background:#ede9fe;color:#4f46e5;padding:5px 14px;border-radius:20px;font-size:.8rem;font-weight:600;">@Model.Count Total</span>
+        <h6><i class="fas fa-users me-2" style="color:#4f46e5;"></i>Registered Users <span style="background:#ede9fe;color:#4f46e5;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600;margin-left:8px;">@Model.Count</span></h6>
+        <a asp-controller="Admin" asp-action="AddUser" class="btn-primary-sm">
+            <i class="fas fa-user-plus"></i> Add User
+        </a>
     </div>
     <div style="overflow-x:auto;">
         <table class="cc-table">
@@ -24,13 +26,14 @@
                     <th>Account Number</th>
                     <th>Balance</th>
                     <th>Status</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
                 @if (!Model.Any())
                 {
                     <tr>
-                        <td colspan="6">
+                        <td colspan="7">
                             <div class="empty-state">
                                 <i class="fas fa-users"></i>
                                 <p>No users registered yet</p>
@@ -58,6 +61,19 @@
                             <span style="background:@(u.Status == "Admin" ? "#fef3c7" : "#f0fdf4");color:@(u.Status == "Admin" ? "#d97706" : "#16a34a");padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600;">
                                 @u.Status
                             </span>
+                        </td>
+                        <td>
+                            <div style="display:flex;gap:8px;">
+                                <a asp-controller="Admin" asp-action="EditUser" asp-route-id="@u.Id"
+                                   style="background:#ede9fe;color:#4f46e5;padding:6px 14px;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a asp-controller="Admin" asp-action="DeleteUser" asp-route-id="@u.Id"
+                                   onclick="return confirm('Delete @u.Name?')"
+                                   style="background:#fee2e2;color:#ef4444;padding:6px 14px;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </div>
                         </td>
                     </tr>
                 }

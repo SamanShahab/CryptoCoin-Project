@@ -1,0 +1,124 @@
+@model WebApplication1.Models.UsersModel
+@{
+    Layout = "MainLayout";
+    ViewBag.Title = "Add User";
+}
+
+<div class="page-header">
+    <h4>Add User</h4>
+    <p>Create a new user account</p>
+</div>
+
+<div style="max-width:600px;">
+    <div class="table-card">
+        <div class="table-card-header">
+            <h6><i class="fas fa-user-plus me-2" style="color:#4f46e5;"></i>New User</h6>
+        </div>
+        <div style="padding:28px;">
+            <form asp-controller="Admin" asp-action="AddUser" method="post">
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="tx-field">
+                        <label class="tx-label">Full Name</label>
+                        <div class="tx-input-wrap">
+                            <i class="fas fa-user"></i>
+                            <input asp-for="Name" class="tx-input" placeholder="Full name" />
+                        </div>
+                        <span asp-validation-for="Name" class="tx-error"></span>
+                    </div>
+                    <div class="tx-field">
+                        <label class="tx-label">Email</label>
+                        <div class="tx-input-wrap">
+                            <i class="fas fa-envelope"></i>
+                            <input asp-for="Email" class="tx-input" placeholder="Email address" />
+                        </div>
+                        <span asp-validation-for="Email" class="tx-error"></span>
+                    </div>
+                    <div class="tx-field">
+                        <label class="tx-label">Password</label>
+                        <div class="tx-input-wrap">
+                            <i class="fas fa-lock"></i>
+                            <input asp-for="Password" class="tx-input" placeholder="Password" type="password" />
+                        </div>
+                        <span asp-validation-for="Password" class="tx-error"></span>
+                    </div>
+                    <div class="tx-field">
+                        <label class="tx-label">Contact</label>
+                        <div class="tx-input-wrap">
+                            <i class="fas fa-phone"></i>
+                            <input asp-for="Contact" class="tx-input" placeholder="Phone number" />
+                        </div>
+                        <span asp-validation-for="Contact" class="tx-error"></span>
+                    </div>
+                    <div class="tx-field">
+                        <label class="tx-label">Gender</label>
+                        <div class="tx-input-wrap">
+                            <i class="fas fa-venus-mars"></i>
+                            <select asp-for="Gender" class="tx-input">
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="Gender" class="tx-error"></span>
+                    </div>
+                    <div class="tx-field">
+                        <label class="tx-label">Status</label>
+                        <div class="tx-input-wrap">
+                            <i class="fas fa-shield-alt"></i>
+                            <select asp-for="Status" class="tx-input">
+                                <option value="User">User</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="tx-field">
+                        <label class="tx-label">Postal Code</label>
+                        <div class="tx-input-wrap">
+                            <i class="fas fa-map-pin"></i>
+                            <input asp-for="PostalCode" class="tx-input" placeholder="Postal code" />
+                        </div>
+                        <span asp-validation-for="PostalCode" class="tx-error"></span>
+                    </div>
+                    <div class="tx-field">
+                        <label class="tx-label">Balance (USD)</label>
+                        <div class="tx-input-wrap">
+                            <i class="fas fa-dollar-sign"></i>
+                            <input asp-for="Balance" class="tx-input" placeholder="0.00" type="number" min="0" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tx-field">
+                    <label class="tx-label">Address</label>
+                    <div class="tx-input-wrap">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input asp-for="Address" class="tx-input" placeholder="Full address" />
+                    </div>
+                    <span asp-validation-for="Address" class="tx-error"></span>
+                </div>
+
+                <div style="display:flex;gap:12px;margin-top:8px;">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-user-plus"></i> Create User
+                    </button>
+                    <a asp-controller="Admin" asp-action="Users" style="flex:1;background:#f1f5f9;border:none;color:#475569;padding:15px;border-radius:12px;font-weight:700;font-size:1rem;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;">
+                        <i class="fas fa-arrow-left"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.tx-field { margin-bottom:16px; }
+.tx-label { font-size:.78rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; display:block; }
+.tx-input { width:100%; background:#f8faff; border:1.5px solid #e2e8f0; border-radius:12px; padding:13px 16px 13px 44px; font-size:.92rem; color:#1e293b; outline:none; transition:all .3s; }
+.tx-input:focus { border-color:#4f46e5; background:#fff; box-shadow:0 0 0 3px rgba(79,70,229,.1); }
+.tx-input-wrap { position:relative; }
+.tx-input-wrap i { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:.9rem; }
+.tx-error { color:#ef4444; font-size:.78rem; margin-top:5px; display:block; }
+.btn-submit { flex:1;background:linear-gradient(135deg,#4f46e5,#06b6d4); border:none; color:#fff; padding:15px; border-radius:12px; font-weight:700; font-size:1rem; cursor:pointer; transition:all .3s; box-shadow:0 8px 25px rgba(79,70,229,.3); display:flex; align-items:center; justify-content:center; gap:8px; }
+.btn-submit:hover { transform:translateY(-2px); box-shadow:0 14px 35px rgba(79,70,229,.45); }
+</style>
