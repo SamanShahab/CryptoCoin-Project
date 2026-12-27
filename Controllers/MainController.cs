@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using WebApplication1.Models;
 
 namespace WebApplication1.Controllers
@@ -20,10 +20,7 @@ namespace WebApplication1.Controllers
             DataViewModel model = new DataViewModel() {
             user=data,
             trans= trans,
-
-            
             };
-
             return View(model);
 		}
 		public IActionResult NewTransaction()
@@ -33,38 +30,51 @@ namespace WebApplication1.Controllers
         [HttpPost]
         public IActionResult NewTransaction(TransactionModel user)
         {
-            var userdata = db.Users.FirstOrDefault(a => a.AccountNumber == user.AccountNumber);
-            if (userdata != null)
+            var senderId = HttpContext.Session.GetInt32("userid");
+            var sender = db.Users.FirstOrDefault(a => a.Id == senderId);
+            if (sender == null) return RedirectToAction("Login", "Home");
+
+            // recipient must be a real user
+            var recipient = db.Users.FirstOrDefault(a => a.AccountNumber == user.AccountNumber);
+            if (recipient == null)
             {
-                if (userdata.Balance < user.Amount)
-                {
-                    ModelState.AddModelError("Amount", "insuficaient balance ");
-                    return View(user);
-                }
-
-                userdata.Balance = userdata.Balance - user.Amount;
-
-                var trans = db.Transaction.FirstOrDefault(a => a.AccountNumber == user.AccountNumber && a.Code == user.Code);
-                if (trans != null)
-                {
-                    trans.BankName = user.BankName;
-                    trans.Reason = user.Reason;
-                    trans.Amount = user.Amount;
-                    db.Transaction.Update(trans);
-                    db.SaveChanges();
-                }
-
-
-                db.Users.Update(userdata);
-                db.SaveChanges();
-                return RedirectToAction("NewTransaction", "Main");
-            }
-            else
-            {
-                ModelState.AddModelError("AccountNumber", "Invalid Account Number");
+                ModelState.AddModelError("AccountNumber", "Account number not found");
                 return View(user);
             }
 
+            // sender cannot send to themselves
+            if (sender.AccountNumber == user.AccountNumber)
+            {
+                ModelState.AddModelError("AccountNumber", "Cannot transfer to your own account");
+                return View(user);
+            }
+
+            if (sender.Balance < user.Amount)
+            {
+                ModelState.AddModelError("Amount", "Insufficient balance");
+                return View(user);
+            }
+
+            var trans = db.Transaction.FirstOrDefault(a => a.AccountNumber == sender.AccountNumber && a.Code == user.Code);
+            if (trans == null)
+            {
+                ModelState.AddModelError("Code", "Invalid OTP code");
+                return View(user);
+            }
+
+            trans.BankName = user.BankName;
+            trans.AccountNumber = user.AccountNumber;
+            trans.Reason = user.Reason;
+            trans.Amount = user.Amount;
+            db.Transaction.Update(trans);
+
+            sender.Balance -= user.Amount;
+            recipient.Balance += user.Amount;
+            db.Users.Update(sender);
+            db.Users.Update(recipient);
+            db.SaveChanges();
+
+            return RedirectToAction("Index", "Main");
         }
     }
 }
