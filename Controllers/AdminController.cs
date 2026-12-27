@@ -31,8 +31,8 @@ namespace WebApplication1.Controllers
                 var user = db.Users.FirstOrDefault(a => a.Id == id);
                 if (user == null) return Json(new { success = false, error = "Not logged in" });
                 var code = new Random().Next(1000, 9999);
-                try { sms.SendSms(user.Contact, $"Your OTP code is: {code}"); } catch { }
-                try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch { }
+                string emailError = null;
+                try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch (Exception emailEx) { emailError = emailEx.Message; }
                 TransactionModel tran = new TransactionModel()
                 {
                     BankName = "",
@@ -44,7 +44,7 @@ namespace WebApplication1.Controllers
                 };
                 db.Transaction.Add(tran);
                 db.SaveChanges();
-                return Json(new { success = true });
+                return Json(new { success = true, emailError = emailError });
             }
             catch (Exception ex)
             {

@@ -132,6 +132,13 @@ document.getElementById('getOtpBtn').addEventListener('click', function () {
         })
         .then(function (data) {
             if (!data.success) throw new Error(data.error || 'Server error');
+            if (data.emailError) {
+                status.className = 'otp-status error';
+                status.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Email error: ' + data.emailError;
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-sms"></i> Get OTP';
+                return;
+            }
             status.className = 'otp-status sent';
             status.innerHTML = '<i class="fas fa-check-circle me-1"></i>OTP sent to your registered email!';
             btn.innerHTML = '<i class="fas fa-redo"></i> Resend OTP';
