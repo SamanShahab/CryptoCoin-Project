@@ -42,6 +42,8 @@ namespace WebApplication1.Controllers
                     {
                         HttpContext.Session.SetInt32("userid", data.Id);
 						HttpContext.Session.SetString("status", data.Status);
+						HttpContext.Session.SetString("username", data.Name);
+						HttpContext.Session.SetString("useremail", data.Email);
 						return RedirectToAction("Index","Main");
                     }
                     else
@@ -61,6 +63,12 @@ namespace WebApplication1.Controllers
             }
 
         }
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
+        }
+
         public IActionResult Register()
         {
 

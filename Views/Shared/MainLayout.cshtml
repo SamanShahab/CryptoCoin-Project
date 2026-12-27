@@ -20,7 +20,7 @@
                     "Font Awesome 5 Brands",
                     "simple-line-icons",
                 ],
-                urls: ["assets/css/fonts.min.css"],
+                urls: ["/assets/css/fonts.min.css"],
             },
             active: function () {
                 sessionStorage.fonts = true;
@@ -42,8 +42,8 @@
         <div class="sidebar-logo">
             <!-- Logo Header -->
             <div class="logo-header" data-background-color="dark">
-                <a href="index.html" class="logo">
-                    <img src="assets/img/kaiadmin/logo_light.svg"
+                <a asp-controller="Main" asp-action="Index" class="logo">
+                    <img src="~/assets/img/kaiadmin/logo_light.svg"
                          alt="navbar brand"
                          class="navbar-brand"
                          height="20" />
@@ -66,23 +66,10 @@
             <div class="sidebar-content">
                 <ul class="nav nav-secondary">
                     <li class="nav-item active">
-                        <a data-bs-toggle="collapse"
-                           href="#dashboard"
-                           class="collapsed"
-                           aria-expanded="false">
+                        <a asp-controller="Main" asp-action="Index">
                             <i class="fas fa-home"></i>
                             <p>Dashboard</p>
-                            <span class="caret"></span>
                         </a>
-                        <div class="collapse" id="dashboard">
-                            <ul class="nav nav-collapse">
-                                <li>
-                                    <a href="../demo1/index.html">
-                                        <span class="sub-item">Dashboard 1</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
                     </li>
                     <li class="nav-section">
                         <span class="sidebar-mini-icon">
@@ -123,8 +110,8 @@
             <div class="main-header-logo">
                 <!-- Logo Header -->
                 <div class="logo-header" data-background-color="dark">
-                    <a href="index.html" class="logo">
-                        <img src="assets/img/kaiadmin/logo_light.svg"
+                    <a asp-controller="Main" asp-action="Index" class="logo">
+                        <img src="~/assets/img/kaiadmin/logo_light.svg"
                              alt="navbar brand"
                              class="navbar-brand"
                              height="20" />
@@ -409,7 +396,7 @@
                                 </div>
                                 <span class="profile-username">
                                     <span class="op-7">Hi,</span>
-                                    <span class="fw-bold">Hizrian</span>
+                                    <span class="fw-bold">@Context.Session.GetString("username")</span>
                                 </span>
                             </a>
                             <ul class="dropdown-menu dropdown-user animated fadeIn">
@@ -422,9 +409,9 @@
                                                  class="avatar-img rounded" />
                                         </div>
                                         <div class="u-text">
-                                            <h4>Hizrian</h4>
-                                            <p class="text-muted">hello@example.com</p>
-                                            <a href="profile.html"
+                                            <h4>@Context.Session.GetString("username")</h4>
+                                            <p class="text-muted">@Context.Session.GetString("useremail")</p>
+                                            <a asp-controller="Main" asp-action="Index"
                                                class="btn btn-xs btn-secondary btn-sm">View Profile</a>
                                         </div>
                                     </div>
@@ -437,7 +424,7 @@
                                     <div class="dropdown-divider"></div>
                                     <a class="dropdown-item" href="#">Account Setting</a>
                                     <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="#">Logout</a>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="Logout">Logout</a>
                                 </li>
                 </div>
                 </ul>
@@ -471,11 +458,11 @@
     <script src="~/assets/js/plugin/datatables/datatables.min.js"></script>
 
     <!-- Bootstrap Notify -->
-    <script src="~/vassets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
+    <script src="~/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
 
     <!-- jQuery Vector Maps -->
     <script src="~/assets/js/plugin/jsvectormap/jsvectormap.min.js"></script>
-    <script src="~/assets/js/plugin/jsvectormap/world.js"></script>
+    <script src="~/assets/js/plugin/jsvectormap/maps/world.js"></script>
 
     <!-- Sweet Alert -->
     <script src="~/assets/js/plugin/sweetalert/sweetalert.min.js"></script>
