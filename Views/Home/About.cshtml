@@ -1,0 +1,207 @@
+@{
+    ViewData["Title"] = "About Us - CryptoCoin";
+    Layout = "_Layout1";
+}
+<style>
+.page-hero { background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%); padding:100px 0 80px; position:relative; overflow:hidden; }
+.page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 50%,rgba(79,70,229,.3) 0%,transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(6,182,212,.15) 0%,transparent 50%); }
+.page-hero h1 { font-size:clamp(2.2rem,5vw,3.5rem); font-weight:800; color:#fff; }
+.page-hero p { color:#94a3b8; font-size:1.1rem; }
+.breadcrumb-item a { color:#818cf8; text-decoration:none; }
+.breadcrumb-item.active { color:#94a3b8; }
+.breadcrumb-item+.breadcrumb-item::before { color:#475569; }
+.section-badge { display:inline-block; background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1)); color:#4f46e5; font-size:.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 16px; border-radius:50px; border:1px solid rgba(79,70,229,.2); }
+/* Story */
+.story-section { padding:100px 0; background:#fff; }
+.story-img { border-radius:24px; box-shadow:0 30px 80px rgba(79,70,229,.15); width:100%; }
+.story-img-wrap { position:relative; padding-bottom:40px; }
+.story-badge { position:absolute; bottom:0; right:-10px; background:linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; border-radius:20px; padding:20px 24px; text-align:center; box-shadow:0 10px 30px rgba(79,70,229,.4); }
+.story-badge .num { font-size:2.2rem; font-weight:800; line-height:1; }
+.story-badge .lbl { font-size:.7rem; opacity:.85; letter-spacing:1px; }
+.story-float { position:absolute; top:20px; left:-20px; background:#fff; border-radius:16px; padding:14px 18px; box-shadow:0 10px 40px rgba(0,0,0,.1); display:flex; align-items:center; gap:12px; animation:floatC 3s ease-in-out infinite; }
+@@keyframes floatC { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+/* Values */
+.values-section { padding:90px 0; background:#f8faff; }
+.value-card { background:#fff; border-radius:20px; padding:36px 28px; border:1px solid rgba(79,70,229,.08); transition:all .4s; text-align:center; }
+.value-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(79,70,229,.12); border-color:rgba(79,70,229,.2); }
+.value-icon { width:72px; height:72px; border-radius:20px; background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1)); display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:#4f46e5; margin:0 auto 20px; transition:all .3s; }
+.value-card:hover .value-icon { background:linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; transform:rotate(6deg) scale(1.1); }
+/* Team */
+.team-section { padding:90px 0; background:#fff; }
+.team-card { border-radius:20px; overflow:hidden; border:1px solid rgba(79,70,229,.08); transition:all .4s; }
+.team-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(79,70,229,.12); }
+.team-img-wrap { position:relative; overflow:hidden; height:220px; background:linear-gradient(135deg,#4f46e5,#06b6d4); display:flex; align-items:center; justify-content:center; }
+.team-img-wrap i { font-size:5rem; color:rgba(255,255,255,.3); }
+.team-overlay { position:absolute; inset:0; background:rgba(79,70,229,.85); display:flex; align-items:center; justify-content:center; gap:12px; opacity:0; transition:opacity .3s; }
+.team-card:hover .team-overlay { opacity:1; }
+.team-overlay a { width:40px; height:40px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#4f46e5; text-decoration:none; transition:all .3s; }
+.team-overlay a:hover { background:#4f46e5; color:#fff; }
+.team-body { padding:20px; text-align:center; }
+/* Stats */
+.about-stats { padding:80px 0; background:linear-gradient(135deg,#0f172a,#1e1b4b); position:relative; overflow:hidden; }
+.about-stats::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%,rgba(79,70,229,.2) 0%,transparent 60%); }
+.astat-card { text-align:center; padding:30px 20px; }
+.astat-num { font-size:2.8rem; font-weight:800; color:#fff; line-height:1; }
+.astat-lbl { color:#94a3b8; font-size:.9rem; margin-top:8px; }
+.astat-icon { font-size:2rem; color:#818cf8; margin-bottom:12px; }
+/* Timeline */
+.timeline-section { padding:90px 0; background:#f8faff; }
+.timeline { position:relative; padding:0; }
+.timeline::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:2px; background:linear-gradient(180deg,#4f46e5,#06b6d4); transform:translateX(-50%); }
+.tl-item { display:flex; justify-content:flex-end; padding-right:calc(50% + 30px); margin-bottom:40px; position:relative; }
+.tl-item.right { justify-content:flex-start; padding-right:0; padding-left:calc(50% + 30px); }
+.tl-dot { position:absolute; left:50%; top:20px; width:16px; height:16px; background:linear-gradient(135deg,#4f46e5,#06b6d4); border-radius:50%; transform:translateX(-50%); box-shadow:0 0 0 4px rgba(79,70,229,.2); }
+.tl-card { background:#fff; border-radius:16px; padding:24px; border:1px solid rgba(79,70,229,.08); max-width:380px; box-shadow:0 4px 20px rgba(79,70,229,.06); }
+.tl-year { font-size:.75rem; font-weight:700; color:#4f46e5; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+@@media(max-width:767px){
+    .timeline::before{left:20px;}
+    .tl-item,.tl-item.right{justify-content:flex-start;padding-left:50px;padding-right:0;}
+    .tl-dot{left:20px;}
+}
+</style>
+
+<!-- Page Hero -->
+<div class="page-hero">
+    <div class="container position-relative" style="z-index:2;">
+        <div class="text-center" data-aos="fade-up">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item active">About Us</li>
+                </ol>
+            </nav>
+            <h1>About <span style="background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">CryptoCoin</span></h1>
+            <p class="mt-3" style="max-width:550px;margin:auto;">We are a next-generation digital banking and cryptocurrency platform trusted by thousands worldwide.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Story -->
+<div class="story-section">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="story-img-wrap">
+                    <img src="~/img/about.png" alt="Our Story" class="story-img" />
+                    <div class="story-badge"><div class="num">5+</div><div class="lbl">YEARS<br/>EXPERIENCE</div></div>
+                    <div class="story-float d-none d-md-flex">
+                        <div style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#06b6d4);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-trophy text-white"></i></div>
+                        <div><div style="font-weight:700;font-size:.9rem;">Award Winning</div><div style="font-size:.72rem;color:#64748b;">Best Crypto Platform 2024</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+                <span class="section-badge">Our Story</span>
+                <h2 class="display-6 fw-bold mt-3 mb-4">We Started With a <span style="color:#4f46e5;">Simple Vision</span></h2>
+                <p class="text-muted mb-3" style="line-height:1.9;">Founded in 2019, CryptoCoin was born from a simple idea — make cryptocurrency accessible to everyone. We believed that financial freedom should not be limited to the few.</p>
+                <p class="text-muted mb-4" style="line-height:1.9;">Today, we serve over 50,000 users across 100+ countries, processing millions of transactions with bank-level security and lightning-fast speed.</p>
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <div style="padding:16px;background:#f8faff;border-radius:12px;border:1px solid rgba(79,70,229,.08);">
+                            <div style="font-size:1.8rem;font-weight:800;color:#4f46e5;">50K+</div>
+                            <div style="font-size:.85rem;color:#64748b;">Happy Users</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div style="padding:16px;background:#f8faff;border-radius:12px;border:1px solid rgba(79,70,229,.08);">
+                            <div style="font-size:1.8rem;font-weight:800;color:#4f46e5;">$2B+</div>
+                            <div style="font-size:.85rem;color:#64748b;">Volume Traded</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div style="padding:16px;background:#f8faff;border-radius:12px;border:1px solid rgba(79,70,229,.08);">
+                            <div style="font-size:1.8rem;font-weight:800;color:#4f46e5;">100+</div>
+                            <div style="font-size:.85rem;color:#64748b;">Countries</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div style="padding:16px;background:#f8faff;border-radius:12px;border:1px solid rgba(79,70,229,.08);">
+                            <div style="font-size:1.8rem;font-weight:800;color:#4f46e5;">99.9%</div>
+                            <div style="font-size:.85rem;color:#64748b;">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Values -->
+<div class="values-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">Our Values</span>
+            <h2 class="display-6 fw-bold mt-3">What Drives Us</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="value-card h-100"><div class="value-icon"><i class="fas fa-shield-alt"></i></div><h5 class="fw-bold mb-2">Security First</h5><p class="text-muted mb-0" style="font-size:.9rem;">Every decision we make puts your security at the forefront.</p></div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="value-card h-100"><div class="value-icon"><i class="fas fa-eye"></i></div><h5 class="fw-bold mb-2">Transparency</h5><p class="text-muted mb-0" style="font-size:.9rem;">No hidden fees, no surprises. Complete transparency in everything.</p></div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="value-card h-100"><div class="value-icon"><i class="fas fa-rocket"></i></div><h5 class="fw-bold mb-2">Innovation</h5><p class="text-muted mb-0" style="font-size:.9rem;">Constantly pushing boundaries to deliver the best experience.</p></div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="value-card h-100"><div class="value-icon"><i class="fas fa-users"></i></div><h5 class="fw-bold mb-2">Community</h5><p class="text-muted mb-0" style="font-size:.9rem;">Building a global community of empowered crypto users.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Banner -->
+<div class="about-stats">
+    <div class="container position-relative" style="z-index:2;">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100"><div class="astat-card"><div class="astat-icon"><i class="fas fa-users"></i></div><div class="astat-num">50K+</div><div class="astat-lbl">Active Users</div></div></div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200"><div class="astat-card"><div class="astat-icon"><i class="fas fa-exchange-alt"></i></div><div class="astat-num">1M+</div><div class="astat-lbl">Transactions</div></div></div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300"><div class="astat-card"><div class="astat-icon"><i class="fas fa-coins"></i></div><div class="astat-num">20+</div><div class="astat-lbl">Currencies</div></div></div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400"><div class="astat-card"><div class="astat-icon"><i class="fas fa-globe"></i></div><div class="astat-num">100+</div><div class="astat-lbl">Countries</div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- Timeline -->
+<div class="timeline-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">Our Journey</span>
+            <h2 class="display-6 fw-bold mt-3">How We Got Here</h2>
+        </div>
+        <div class="timeline">
+            <div class="tl-item" data-aos="fade-right">
+                <div class="tl-dot"></div>
+                <div class="tl-card"><div class="tl-year">2019</div><h6 class="fw-bold">Company Founded</h6><p class="text-muted mb-0" style="font-size:.88rem;">CryptoCoin was founded with a mission to democratize digital finance.</p></div>
+            </div>
+            <div class="tl-item right" data-aos="fade-left">
+                <div class="tl-dot"></div>
+                <div class="tl-card"><div class="tl-year">2020</div><h6 class="fw-bold">First 10,000 Users</h6><p class="text-muted mb-0" style="font-size:.88rem;">Reached our first milestone of 10,000 registered users globally.</p></div>
+            </div>
+            <div class="tl-item" data-aos="fade-right">
+                <div class="tl-dot"></div>
+                <div class="tl-card"><div class="tl-year">2022</div><h6 class="fw-bold">Multi-Currency Launch</h6><p class="text-muted mb-0" style="font-size:.88rem;">Expanded to support 20+ cryptocurrencies and fiat currencies.</p></div>
+            </div>
+            <div class="tl-item right" data-aos="fade-left">
+                <div class="tl-dot"></div>
+                <div class="tl-card"><div class="tl-year">2024</div><h6 class="fw-bold">50K+ Users & $2B Volume</h6><p class="text-muted mb-0" style="font-size:.88rem;">Crossed 50,000 users and $2 billion in total trading volume.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div style="padding:80px 0;background:#f8faff;">
+    <div class="container">
+        <div style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-radius:28px;padding:60px 40px;text-align:center;position:relative;overflow:hidden;" data-aos="zoom-in">
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(79,70,229,.3) 0%,transparent 55%),radial-gradient(ellipse at 70% 50%,rgba(6,182,212,.2) 0%,transparent 55%);"></div>
+            <div class="position-relative" style="z-index:2;">
+                <h2 class="display-6 fw-bold text-white mb-3">Join Our Growing Community</h2>
+                <p class="mb-4" style="color:#94a3b8;max-width:500px;margin:0 auto 1.5rem;">Be part of the future of digital finance. Start your crypto journey today.</p>
+                <a asp-controller="Home" asp-action="Register" style="background:linear-gradient(135deg,#4f46e5,#06b6d4);border:none;color:#fff;padding:14px 36px;border-radius:50px;font-weight:600;text-decoration:none;display:inline-block;box-shadow:0 8px 25px rgba(79,70,229,.4);">
+                    <i class="fas fa-rocket me-2"></i>Get Started Free
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

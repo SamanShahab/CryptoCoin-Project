@@ -1,0 +1,278 @@
+@{
+    ViewData["Title"] = "Services - CryptoCoin";
+    Layout = "_Layout1";
+}
+<style>
+.page-hero { background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%); padding:100px 0 80px; position:relative; overflow:hidden; }
+.page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 50%,rgba(79,70,229,.3) 0%,transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(6,182,212,.15) 0%,transparent 50%); }
+.breadcrumb-item a { color:#818cf8; text-decoration:none; }
+.breadcrumb-item.active { color:#94a3b8; }
+.breadcrumb-item+.breadcrumb-item::before { color:#475569; }
+.section-badge { display:inline-block; background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1)); color:#4f46e5; font-size:.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 16px; border-radius:50px; border:1px solid rgba(79,70,229,.2); }
+/* Main services */
+.services-main { padding:90px 0; background:#fff; }
+.svc-main-card { border-radius:24px; overflow:hidden; border:1px solid rgba(79,70,229,.08); transition:all .4s; }
+.svc-main-card:hover { transform:translateY(-8px); box-shadow:0 24px 60px rgba(79,70,229,.14); border-color:rgba(79,70,229,.2); }
+.svc-main-top { padding:36px 32px; background:linear-gradient(135deg,#f8faff,#fff); border-bottom:1px solid rgba(79,70,229,.06); }
+.svc-main-icon { width:72px; height:72px; border-radius:20px; background:linear-gradient(135deg,rgba(79,70,229,.12),rgba(6,182,212,.08)); display:flex; align-items:center; justify-content:center; margin-bottom:20px; transition:all .4s; }
+.svc-main-card:hover .svc-main-icon { background:linear-gradient(135deg,#4f46e5,#06b6d4); transform:scale(1.1) rotate(5deg); }
+.svc-main-icon img { width:36px; filter:invert(35%) sepia(80%) saturate(500%) hue-rotate(220deg); transition:filter .4s; }
+.svc-main-card:hover .svc-main-icon img { filter:brightness(0) invert(1); }
+.svc-main-body { padding:24px 32px; }
+.svc-feature-list { list-style:none; padding:0; margin:0; }
+.svc-feature-list li { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:.9rem; color:#475569; }
+.svc-feature-list li:last-child { border-bottom:none; }
+.svc-feature-list li i { color:#4f46e5; font-size:.8rem; }
+/* Dark services grid */
+.services-dark { padding:90px 0; background:#0f172a; position:relative; overflow:hidden; }
+.services-dark::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 20% 80%,rgba(79,70,229,.2) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(6,182,212,.15) 0%,transparent 50%); }
+.services-dark .section-badge { background:rgba(79,70,229,.2); border-color:rgba(79,70,229,.35); color:#a5b4fc; }
+.mini-svc { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:16px; padding:28px 22px; transition:all .4s; display:flex; align-items:flex-start; gap:16px; }
+.mini-svc:hover { background:rgba(79,70,229,.1); border-color:rgba(79,70,229,.3); transform:translateX(6px); }
+.mini-svc-icon { width:48px; height:48px; min-width:48px; border-radius:12px; background:linear-gradient(135deg,rgba(79,70,229,.3),rgba(6,182,212,.2)); display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:#a5b4fc; transition:all .3s; }
+.mini-svc:hover .mini-svc-icon { background:linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; }
+.mini-svc h6 { color:#f1f5f9; font-weight:700; margin-bottom:4px; }
+.mini-svc p { color:#94a3b8; font-size:.85rem; margin:0; line-height:1.6; }
+/* Process */
+.process-section { padding:90px 0; background:#f8faff; }
+.process-step { text-align:center; position:relative; }
+.process-step::after { content:''; position:absolute; top:35px; left:calc(50% + 50px); right:calc(-50% + 50px); height:2px; background:linear-gradient(90deg,#4f46e5,#06b6d4); }
+.process-step:last-child::after { display:none; }
+.step-num { width:70px; height:70px; border-radius:50%; background:linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; font-size:1.4rem; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; box-shadow:0 8px 25px rgba(79,70,229,.4); }
+@@media(max-width:767px){ .process-step::after{display:none;} }
+/* Pricing */
+.pricing-section { padding:90px 0; background:#fff; }
+.price-card { border-radius:24px; padding:40px 32px; border:2px solid rgba(79,70,229,.1); transition:all .4s; position:relative; overflow:hidden; }
+.price-card.featured { background:linear-gradient(135deg,#0f172a,#1e1b4b); border-color:rgba(79,70,229,.5); }
+.price-card:not(.featured):hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(79,70,229,.12); border-color:rgba(79,70,229,.3); }
+.price-card.featured:hover { transform:translateY(-8px); box-shadow:0 20px 60px rgba(79,70,229,.3); }
+.price-badge { position:absolute; top:20px; right:20px; background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; font-size:.72rem; font-weight:700; padding:4px 12px; border-radius:50px; }
+.price-amount { font-size:3rem; font-weight:800; line-height:1; }
+.price-list { list-style:none; padding:0; margin:16px 0 28px; }
+.price-list li { padding:8px 0; border-bottom:1px solid rgba(79,70,229,.06); font-size:.9rem; display:flex; align-items:center; gap:10px; }
+.price-card.featured .price-list li { border-color:rgba(255,255,255,.08); color:#94a3b8; }
+.price-list li i.fa-check { color:#4f46e5; }
+.price-card.featured .price-list li i.fa-check { color:#4ade80; }
+.price-list li i.fa-times { color:#cbd5e1; }
+</style>
+
+<!-- Page Hero -->
+<div class="page-hero">
+    <div class="container position-relative" style="z-index:2;">
+        <div class="text-center" data-aos="fade-up">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item active">Services</li>
+                </ol>
+            </nav>
+            <h1 style="font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;color:#fff;">Our <span style="background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Services</span></h1>
+            <p class="mt-3" style="color:#94a3b8;font-size:1.1rem;max-width:550px;margin:auto;">Comprehensive crypto and digital banking services designed for the modern investor.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Main Services Cards -->
+<div class="services-main">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">Core Services</span>
+            <h2 class="display-6 fw-bold mt-3">Everything You Need</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="svc-main-card h-100">
+                    <div class="svc-main-top">
+                        <div class="svc-main-icon"><img src="~/img/icon-2.png" alt="" /></div>
+                        <h5 class="fw-bold mb-2">Currency Wallet</h5>
+                        <p class="text-muted mb-0" style="font-size:.9rem;">Store and manage all your digital currencies in one secure, easy-to-use wallet.</p>
+                    </div>
+                    <div class="svc-main-body">
+                        <ul class="svc-feature-list">
+                            <li><i class="fas fa-check-circle"></i>Multi-currency support</li>
+                            <li><i class="fas fa-check-circle"></i>Real-time balance tracking</li>
+                            <li><i class="fas fa-check-circle"></i>Instant deposits & withdrawals</li>
+                            <li><i class="fas fa-check-circle"></i>256-bit encryption</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="svc-main-card h-100">
+                    <div class="svc-main-top">
+                        <div class="svc-main-icon"><img src="~/img/icon-3.png" alt="" /></div>
+                        <h5 class="fw-bold mb-2">Currency Exchange</h5>
+                        <p class="text-muted mb-0" style="font-size:.9rem;">Exchange between 20+ currencies at the best market rates with zero hidden fees.</p>
+                    </div>
+                    <div class="svc-main-body">
+                        <ul class="svc-feature-list">
+                            <li><i class="fas fa-check-circle"></i>Best market rates</li>
+                            <li><i class="fas fa-check-circle"></i>Instant execution</li>
+                            <li><i class="fas fa-check-circle"></i>20+ currency pairs</li>
+                            <li><i class="fas fa-check-circle"></i>Zero hidden fees</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="svc-main-card h-100">
+                    <div class="svc-main-top">
+                        <div class="svc-main-icon"><img src="~/img/icon-4.png" alt="" /></div>
+                        <h5 class="fw-bold mb-2">Bitcoin Investment</h5>
+                        <p class="text-muted mb-0" style="font-size:.9rem;">Invest in Bitcoin and top cryptocurrencies with smart tools and real-time analytics.</p>
+                    </div>
+                    <div class="svc-main-body">
+                        <ul class="svc-feature-list">
+                            <li><i class="fas fa-check-circle"></i>Live price charts</li>
+                            <li><i class="fas fa-check-circle"></i>Portfolio tracking</li>
+                            <li><i class="fas fa-check-circle"></i>Auto-invest options</li>
+                            <li><i class="fas fa-check-circle"></i>Risk management tools</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="svc-main-card h-100">
+                    <div class="svc-main-top">
+                        <div class="svc-main-icon"><img src="~/img/icon-5.png" alt="" /></div>
+                        <h5 class="fw-bold mb-2">Token Sale</h5>
+                        <p class="text-muted mb-0" style="font-size:.9rem;">Participate in exclusive token sales and ICOs directly from your account.</p>
+                    </div>
+                    <div class="svc-main-body">
+                        <ul class="svc-feature-list">
+                            <li><i class="fas fa-check-circle"></i>Early access to ICOs</li>
+                            <li><i class="fas fa-check-circle"></i>Vetted projects only</li>
+                            <li><i class="fas fa-check-circle"></i>Secure participation</li>
+                            <li><i class="fas fa-check-circle"></i>Instant token delivery</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="svc-main-card h-100">
+                    <div class="svc-main-top">
+                        <div class="svc-main-icon"><img src="~/img/icon-6.png" alt="" /></div>
+                        <h5 class="fw-bold mb-2">Secure Payments</h5>
+                        <p class="text-muted mb-0" style="font-size:.9rem;">Send and receive payments globally with end-to-end encryption.</p>
+                    </div>
+                    <div class="svc-main-body">
+                        <ul class="svc-feature-list">
+                            <li><i class="fas fa-check-circle"></i>Global transfers</li>
+                            <li><i class="fas fa-check-circle"></i>End-to-end encryption</li>
+                            <li><i class="fas fa-check-circle"></i>Instant confirmation</li>
+                            <li><i class="fas fa-check-circle"></i>100+ countries</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                <div class="svc-main-card h-100">
+                    <div class="svc-main-top">
+                        <div class="svc-main-icon"><img src="~/img/icon-7.png" alt="" /></div>
+                        <h5 class="fw-bold mb-2">Transaction History</h5>
+                        <p class="text-muted mb-0" style="font-size:.9rem;">Track all transactions in real-time with detailed analytics and reports.</p>
+                    </div>
+                    <div class="svc-main-body">
+                        <ul class="svc-feature-list">
+                            <li><i class="fas fa-check-circle"></i>Real-time tracking</li>
+                            <li><i class="fas fa-check-circle"></i>Detailed reports</li>
+                            <li><i class="fas fa-check-circle"></i>Export to CSV/PDF</li>
+                            <li><i class="fas fa-check-circle"></i>Advanced filters</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process -->
+<div class="process-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">How It Works</span>
+            <h2 class="display-6 fw-bold mt-3">Get Started in 3 Steps</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="process-step">
+                    <div class="step-num">1</div>
+                    <h5 class="fw-bold mb-2">Create Account</h5>
+                    <p class="text-muted" style="font-size:.9rem;">Sign up in minutes with just your email. No paperwork, no hassle.</p>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="process-step">
+                    <div class="step-num">2</div>
+                    <h5 class="fw-bold mb-2">Fund Your Wallet</h5>
+                    <p class="text-muted" style="font-size:.9rem;">Add funds using your preferred payment method. Instant deposits available.</p>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="process-step">
+                    <div class="step-num">3</div>
+                    <h5 class="fw-bold mb-2">Start Trading</h5>
+                    <p class="text-muted" style="font-size:.9rem;">Buy, sell and trade crypto instantly. Your journey to financial freedom starts now.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pricing -->
+<div class="pricing-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">Pricing Plans</span>
+            <h2 class="display-6 fw-bold mt-3">Simple, Transparent Pricing</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="price-card h-100">
+                    <h5 class="fw-bold mb-1">Basic</h5>
+                    <p class="text-muted mb-3" style="font-size:.85rem;">For beginners</p>
+                    <div class="price-amount text-primary">Free</div>
+                    <ul class="price-list">
+                        <li><i class="fas fa-check"></i>Crypto Wallet</li>
+                        <li><i class="fas fa-check"></i>5 Transactions/month</li>
+                        <li><i class="fas fa-check"></i>Basic Support</li>
+                        <li><i class="fas fa-times text-muted"></i><span class="text-muted">Advanced Analytics</span></li>
+                        <li><i class="fas fa-times text-muted"></i><span class="text-muted">Token Sale Access</span></li>
+                    </ul>
+                    <a asp-controller="Home" asp-action="Register" style="display:block;text-align:center;padding:12px;border-radius:50px;border:2px solid #4f46e5;color:#4f46e5;font-weight:600;text-decoration:none;transition:all .3s;" onmouseover="this.style.background='#4f46e5';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='#4f46e5'">Get Started Free</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="price-card featured h-100">
+                    <div class="price-badge">Most Popular</div>
+                    <h5 class="fw-bold mb-1 text-white">Pro</h5>
+                    <p class="mb-3" style="color:#94a3b8;font-size:.85rem;">For active traders</p>
+                    <div class="price-amount text-white">$9<span style="font-size:1rem;font-weight:400;color:#94a3b8;">/mo</span></div>
+                    <ul class="price-list">
+                        <li><i class="fas fa-check"></i>Everything in Basic</li>
+                        <li><i class="fas fa-check"></i>Unlimited Transactions</li>
+                        <li><i class="fas fa-check"></i>Priority Support</li>
+                        <li><i class="fas fa-check"></i>Advanced Analytics</li>
+                        <li><i class="fas fa-check"></i>Token Sale Access</li>
+                    </ul>
+                    <a asp-controller="Home" asp-action="Register" style="display:block;text-align:center;padding:12px;border-radius:50px;background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 8px 25px rgba(79,70,229,.4);">Get Pro Now</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="price-card h-100">
+                    <h5 class="fw-bold mb-1">Enterprise</h5>
+                    <p class="text-muted mb-3" style="font-size:.85rem;">For businesses</p>
+                    <div class="price-amount text-primary">Custom</div>
+                    <ul class="price-list">
+                        <li><i class="fas fa-check"></i>Everything in Pro</li>
+                        <li><i class="fas fa-check"></i>Dedicated Manager</li>
+                        <li><i class="fas fa-check"></i>Custom Integrations</li>
+                        <li><i class="fas fa-check"></i>SLA Guarantee</li>
+                        <li><i class="fas fa-check"></i>White-label Options</li>
+                    </ul>
+                    <a href="mailto:info@cryptocoin.com" style="display:block;text-align:center;padding:12px;border-radius:50px;border:2px solid #4f46e5;color:#4f46e5;font-weight:600;text-decoration:none;transition:all .3s;" onmouseover="this.style.background='#4f46e5';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='#4f46e5'">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
