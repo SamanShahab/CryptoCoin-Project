@@ -219,13 +219,23 @@
         <a href="#" class="header-icon-btn d-none d-sm-flex">
             <i class="fas fa-cog"></i>
         </a>
-        <a asp-controller="Home" asp-action="Logout" class="header-profile">
+        <div class="header-profile" style="position:relative;" id="profileChip">
             <div class="profile-avatar">@(Context.Session.GetString("username")?.Substring(0,1).ToUpper())</div>
             <div class="d-none d-sm-block">
                 <div class="profile-name">@Context.Session.GetString("username")</div>
                 <div class="profile-role">@Context.Session.GetString("status")</div>
             </div>
-        </a>
+            <i class="fas fa-chevron-down ms-1 d-none d-sm-block" style="font-size:.7rem;color:#94a3b8;"></i>
+            <div id="profileDropdown" style="display:none;position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.12);min-width:180px;z-index:9999;overflow:hidden;">
+                <div style="padding:14px 16px;border-bottom:1px solid #f1f5f9;">
+                    <div style="font-size:.85rem;font-weight:700;color:#1e293b;">@Context.Session.GetString("username")</div>
+                    <div style="font-size:.75rem;color:#64748b;">@Context.Session.GetString("useremail")</div>
+                </div>
+                <a asp-controller="Home" asp-action="Logout" style="display:flex;align-items:center;gap:10px;padding:12px 16px;color:#ef4444;font-size:.88rem;font-weight:600;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='#fff5f5'" onmouseout="this.style.background='transparent'">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
     </div>
 </header>
 
@@ -270,6 +280,17 @@
     overlay.addEventListener('click', function () {
         sidebar.classList.remove('open');
         overlay.classList.remove('show');
+    });
+
+    // Profile dropdown toggle
+    var profileChip = document.getElementById('profileChip');
+    var profileDropdown = document.getElementById('profileDropdown');
+    profileChip.addEventListener('click', function (e) {
+        profileDropdown.style.display = profileDropdown.style.display === 'none' ? 'block' : 'none';
+        e.stopPropagation();
+    });
+    document.addEventListener('click', function () {
+        profileDropdown.style.display = 'none';
     });
 </script>
 </body>

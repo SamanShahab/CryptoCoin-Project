@@ -104,7 +104,13 @@ namespace WebApplication1.Controllers
                     user.Balance = 0;
                     db.Users.Add(user);
                     db.SaveChanges();
-                    return RedirectToAction("Login");
+                    // auto-login after register
+                    var saved = db.Users.FirstOrDefault(a => a.Email == user.Email);
+                    HttpContext.Session.SetInt32("userid", saved.Id);
+                    HttpContext.Session.SetString("status", saved.Status);
+                    HttpContext.Session.SetString("username", saved.Name);
+                    HttpContext.Session.SetString("useremail", saved.Email);
+                    return RedirectToAction("Index", "Main");
                 }
                 else
                 {
