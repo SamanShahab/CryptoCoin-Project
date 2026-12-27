@@ -62,8 +62,8 @@ namespace WebApplication1.Controllers
 				user.Balance = user.Balance + bal.Balance;
 				db.Users.Update(user);
 				db.SaveChanges();
-				sms.SendSms(user.Contact, $" {bal.Balance} is credit to your account");
-				ViewBag.msg = "Add balance Successfull";
+				try { sms.SendSms(user.Contact, $"{bal.Balance} is credited to your account"); } catch { }
+				ViewBag.msg = "Balance Added Successfully";
 				return View();
 			}
 			else
