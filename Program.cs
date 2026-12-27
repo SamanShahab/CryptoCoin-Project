@@ -28,6 +28,24 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<Mydbcontext>();
     db.Database.EnsureDeleted();
     db.Database.EnsureCreated();
+
+    if (!db.Users.Any(u => u.Email == "admin@cryptocoin.com"))
+    {
+        db.Users.Add(new WebApplication1.Models.UsersModel
+        {
+            Name = "Admin",
+            Email = "admin@cryptocoin.com",
+            Password = "Admin@123",
+            Gender = "Male",
+            Contact = "0000000000",
+            PostalCode = "00000",
+            Address = "Admin HQ",
+            Status = "Admin",
+            AccountNumber = "000000000000",
+            Balance = 0
+        });
+        db.SaveChanges();
+    }
 }
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
