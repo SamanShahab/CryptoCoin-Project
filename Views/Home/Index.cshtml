@@ -3,71 +3,36 @@
     Layout = "_Layout1";
 }
 <style>
-/* ===== HERO SLIDER ===== */
 .hero-swiper { width:100%; height:100vh; min-height:600px; position:relative; }
-.swiper-slide-hero {
-    display:flex; align-items:center;
-    position:relative; overflow:hidden;
-}
-.slide-1 { background: linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#0f172a 100%); }
-.slide-2 { background: linear-gradient(135deg,#064e3b 0%,#065f46 60%,#0f172a 100%); }
-.slide-3 { background: linear-gradient(135deg,#1e1b4b 0%,#312e81 60%,#0f172a 100%); }
-.slide-bg-glow {
-    position:absolute; inset:0; pointer-events:none;
-    background: radial-gradient(ellipse at 20% 50%, rgba(79,70,229,0.25) 0%, transparent 55%),
-                radial-gradient(ellipse at 80% 20%, rgba(6,182,212,0.15) 0%, transparent 50%);
-}
+.swiper-slide-hero { display:flex; align-items:center; position:relative; overflow:hidden; }
+.slide-1 { background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#0f172a 100%); }
+.slide-2 { background:linear-gradient(135deg,#064e3b 0%,#065f46 60%,#0f172a 100%); }
+.slide-3 { background:linear-gradient(135deg,#1e1b4b 0%,#312e81 60%,#0f172a 100%); }
+.slide-bg-glow { position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 20% 50%,rgba(79,70,229,.25) 0%,transparent 55%),
+               radial-gradient(ellipse at 80% 20%,rgba(6,182,212,.15) 0%,transparent 50%); }
 .hero-title-slide { font-size:clamp(2rem,5vw,3.8rem); font-weight:800; line-height:1.15; letter-spacing:-1px; color:#fff; }
-.hero-title-slide .hl {
-    background: linear-gradient(135deg,#f59e0b,#ef4444);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-}
-.hero-title-slide .hl2 {
-    background: linear-gradient(135deg,#4ade80,#06b6d4);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-}
-.hero-title-slide .hl3 {
-    background: linear-gradient(135deg,#a78bfa,#ec4899);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-}
+.hl  { background:linear-gradient(135deg,#f59e0b,#ef4444); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hl2 { background:linear-gradient(135deg,#4ade80,#06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hl3 { background:linear-gradient(135deg,#a78bfa,#ec4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
 .hero-sub { font-size:1.05rem; color:#94a3b8; line-height:1.8; }
-.hero-badge-pill {
-    display:inline-flex; align-items:center; gap:8px;
-    background:rgba(79,70,229,0.2); border:1px solid rgba(79,70,229,0.4);
-    color:#a5b4fc; padding:7px 18px; border-radius:50px; font-size:0.82rem; font-weight:500;
-}
-.hero-badge-pill .dot { width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pdot 2s infinite; }
-@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
-.btn-hp {
-    background:linear-gradient(135deg,#4f46e5,#06b6d4); border:none; color:#fff;
-    padding:13px 34px; border-radius:50px; font-weight:600;
-    box-shadow:0 8px 28px rgba(79,70,229,0.4);
-    transition:all .3s; text-decoration:none; display:inline-block;
-}
-.btn-hp:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(79,70,229,.55);color:#fff;}
-.btn-ho {
-    border:2px solid rgba(255,255,255,0.3); color:#fff; padding:13px 34px;
-    border-radius:50px; font-weight:600; background:rgba(255,255,255,0.05);
-    transition:all .3s; text-decoration:none; display:inline-block;
-}
-.btn-ho:hover{background:rgba(255,255,255,.15);border-color:#fff;color:#fff;transform:translateY(-3px);}
+.hero-badge-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(79,70,229,.2); border:1px solid rgba(79,70,229,.4); color:#a5b4fc; padding:7px 18px; border-radius:50px; font-size:.82rem; font-weight:500; }
+.hero-badge-pill .dot { width:8px; height:8px; background:#4ade80; border-radius:50%; animation:pdot 2s infinite; }
+@@keyframes pdot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.5)} }
+.btn-hp { background:linear-gradient(135deg,#4f46e5,#06b6d4); border:none; color:#fff; padding:13px 34px; border-radius:50px; font-weight:600; box-shadow:0 8px 28px rgba(79,70,229,.4); transition:all .3s; text-decoration:none; display:inline-block; }
+.btn-hp:hover { transform:translateY(-3px); box-shadow:0 14px 38px rgba(79,70,229,.55); color:#fff; }
+.btn-ho { border:2px solid rgba(255,255,255,.3); color:#fff; padding:13px 34px; border-radius:50px; font-weight:600; background:rgba(255,255,255,.05); transition:all .3s; text-decoration:none; display:inline-block; }
+.btn-ho:hover { background:rgba(255,255,255,.15); border-color:#fff; color:#fff; transform:translateY(-3px); }
 .hero-img-float { animation:floatY 4s ease-in-out infinite; filter:drop-shadow(0 20px 40px rgba(79,70,229,.4)); }
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
 .hero-stats-row { border-top:1px solid rgba(255,255,255,.08); padding-top:24px; margin-top:24px; }
 .hstat-num { font-size:1.5rem; font-weight:800; color:#fff; }
 .hstat-lbl { font-size:.75rem; color:#64748b; text-transform:uppercase; letter-spacing:1px; }
-/* particles */
-.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
-.particle{position:absolute;border-radius:50%;background:rgba(79,70,229,.12);border:1px solid rgba(79,70,229,.18);animation:fpart linear infinite;}
-@keyframes fpart{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-120px) rotate(720deg);opacity:0}}
-/* swiper nav */
+.particles { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.particle { position:absolute; border-radius:50%; background:rgba(79,70,229,.12); border:1px solid rgba(79,70,229,.18); animation:fpart linear infinite; }
+@@keyframes fpart { 0%{transform:translateY(100vh) rotate(0);opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateY(-120px) rotate(720deg);opacity:0} }
 .hero-swiper .swiper-button-next,
-.hero-swiper .swiper-button-prev {
-    color:#fff; background:rgba(255,255,255,.1); border-radius:50%;
-    width:48px; height:48px; backdrop-filter:blur(8px);
-    border:1px solid rgba(255,255,255,.2);
-    transition:all .3s;
-}
+.hero-swiper .swiper-button-prev { color:#fff; background:rgba(255,255,255,.1); border-radius:50%; width:48px; height:48px; border:1px solid rgba(255,255,255,.2); transition:all .3s; }
 .hero-swiper .swiper-button-next:hover,
 .hero-swiper .swiper-button-prev:hover { background:rgba(79,70,229,.6); }
 .hero-swiper .swiper-button-next::after,
@@ -76,11 +41,8 @@
 .hero-swiper .swiper-pagination-bullet-active { opacity:1; background:#4f46e5; }
 </style>
 
-<!-- HERO SWIPER -->
 <div class="swiper hero-swiper">
     <div class="swiper-wrapper">
-
-        <!-- Slide 1 -->
         <div class="swiper-slide swiper-slide-hero slide-1">
             <div class="slide-bg-glow"></div>
             <div class="particles" id="p1"></div>
@@ -106,8 +68,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Slide 2 -->
         <div class="swiper-slide swiper-slide-hero slide-2">
             <div class="slide-bg-glow" style="background:radial-gradient(ellipse at 30% 50%,rgba(16,185,129,.25) 0%,transparent 55%),radial-gradient(ellipse at 75% 25%,rgba(6,182,212,.15) 0%,transparent 50%);"></div>
             <div class="container position-relative" style="z-index:2;">
@@ -117,7 +77,7 @@
                         <h1 class="hero-title-slide mt-3 mb-4">Invest Smart in <span class="hl2">Digital Assets</span> Today</h1>
                         <p class="hero-sub mb-5">Grow your wealth with Bitcoin, Ethereum and 20+ top cryptocurrencies. Real-time charts, instant execution.</p>
                         <div class="d-flex flex-wrap gap-3 mb-5">
-                            <a asp-controller="Home" asp-action="Register" class="btn-hp" style="background:linear-gradient(135deg,#059669,#06b6d4);box-shadow:0 8px 28px rgba(5,150,105,.4);"><i class="fas fa-chart-line me-2"></i>Start Investing</a>
+                            <a asp-controller="Home" asp-action="Register" class="btn-hp" style="background:linear-gradient(135deg,#059669,#06b6d4);"><i class="fas fa-chart-line me-2"></i>Start Investing</a>
                             <a asp-controller="Home" asp-action="Login" class="btn-ho"><i class="fas fa-sign-in-alt me-2"></i>Sign In</a>
                         </div>
                         <div class="hero-stats-row row g-3">
@@ -132,8 +92,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Slide 3 -->
         <div class="swiper-slide swiper-slide-hero slide-3">
             <div class="slide-bg-glow" style="background:radial-gradient(ellipse at 25% 50%,rgba(139,92,246,.3) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(236,72,153,.15) 0%,transparent 50%);"></div>
             <div class="container position-relative" style="z-index:2;">
@@ -143,7 +101,7 @@
                         <h1 class="hero-title-slide mt-3 mb-4">Send Money <span class="hl3">Globally</span> Instantly</h1>
                         <p class="hero-sub mb-5">Transfer funds across 100+ countries in seconds. Ultra-low fees, bank-level security, 24/7 support.</p>
                         <div class="d-flex flex-wrap gap-3 mb-5">
-                            <a asp-controller="Home" asp-action="Register" class="btn-hp" style="background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 8px 28px rgba(124,58,237,.4);"><i class="fas fa-paper-plane me-2"></i>Send Money Now</a>
+                            <a asp-controller="Home" asp-action="Register" class="btn-hp" style="background:linear-gradient(135deg,#7c3aed,#ec4899);"><i class="fas fa-paper-plane me-2"></i>Send Money Now</a>
                             <a asp-controller="Home" asp-action="Login" class="btn-ho"><i class="fas fa-sign-in-alt me-2"></i>Sign In</a>
                         </div>
                         <div class="hero-stats-row row g-3">
@@ -153,12 +111,11 @@
                         </div>
                     </div>
                     <div class="col-lg-6 text-center">
-                        <img class="img-fluid hero-img-float" src="~/img/hero-1.png" alt="Send" style="max-height:460px;filter:hue-rotate(260deg) drop-shadow(0 20px 40px rgba(124,58,237,.5));" />
+                        <img class="img-fluid hero-img-float" src="~/img/hero-1.png" alt="Send" style="max-height:460px;filter:hue-rotate(260deg);" />
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
     <div class="swiper-button-next"></div>
     <div class="swiper-button-prev"></div>
@@ -166,82 +123,33 @@
 </div>
 
 <style>
-/* ===== FEATURES ===== */
+.section-badge { display:inline-block; background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1)); color:#4f46e5; font-size:.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 16px; border-radius:50px; border:1px solid rgba(79,70,229,.2); }
 .features-section { background:#f8faff; padding:90px 0; }
-.section-badge {
-    display:inline-block;
-    background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1));
-    color:#4f46e5; font-size:.75rem; font-weight:700; letter-spacing:2px;
-    text-transform:uppercase; padding:6px 16px; border-radius:50px;
-    border:1px solid rgba(79,70,229,.2);
-}
-.feat-card {
-    background:#fff; border-radius:20px; padding:30px 26px;
-    border:1px solid rgba(79,70,229,.08);
-    transition:all .4s ease; position:relative; overflow:hidden;
-}
-.feat-card::after {
-    content:''; position:absolute; top:0; left:0; right:0; height:3px;
-    background:linear-gradient(90deg,#4f46e5,#06b6d4);
-    transform:scaleX(0); transform-origin:left; transition:transform .4s;
-}
+.feat-card { background:#fff; border-radius:20px; padding:30px 26px; border:1px solid rgba(79,70,229,.08); transition:all .4s; position:relative; overflow:hidden; }
+.feat-card::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#4f46e5,#06b6d4); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
 .feat-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(79,70,229,.12); }
 .feat-card:hover::after { transform:scaleX(1); }
-.feat-icon {
-    width:62px; height:62px; border-radius:16px;
-    background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1));
-    display:flex; align-items:center; justify-content:center;
-    font-size:1.5rem; color:#4f46e5; margin-bottom:18px; transition:all .3s;
-}
+.feat-icon { width:62px; height:62px; border-radius:16px; background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#4f46e5; margin-bottom:18px; transition:all .3s; }
 .feat-card:hover .feat-icon { background:linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; transform:rotate(6deg) scale(1.1); }
-
-/* ===== ABOUT ===== */
 .about-section { padding:100px 0; background:#fff; overflow:hidden; }
 .about-img-outer { position:relative; padding:0 0 40px 0; }
 .about-img-outer img { border-radius:24px; box-shadow:0 30px 80px rgba(79,70,229,.15); width:100%; }
-.about-exp-badge {
-    position:absolute; bottom:0; right:-10px;
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    color:#fff; border-radius:20px; padding:18px 22px; text-align:center;
-    box-shadow:0 10px 30px rgba(79,70,229,.4);
-}
+.about-exp-badge { position:absolute; bottom:0; right:-10px; background:linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; border-radius:20px; padding:18px 22px; text-align:center; box-shadow:0 10px 30px rgba(79,70,229,.4); }
 .about-exp-badge .num { font-size:2rem; font-weight:800; line-height:1; }
 .about-exp-badge .lbl { font-size:.7rem; opacity:.85; letter-spacing:1px; }
-.about-float-card {
-    position:absolute; top:24px; left:-20px;
-    background:#fff; border-radius:16px; padding:14px 18px;
-    box-shadow:0 10px 40px rgba(0,0,0,.1);
-    display:flex; align-items:center; gap:12px;
-    animation:floatCard 3s ease-in-out infinite;
-}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.about-check {
-    display:flex; align-items:flex-start; gap:14px;
-    padding:13px 16px; border-radius:12px; margin-bottom:10px;
-    background:#f8faff; border:1px solid rgba(79,70,229,.06);
-    transition:all .3s;
-}
+.about-float-card { position:absolute; top:24px; left:-20px; background:#fff; border-radius:16px; padding:14px 18px; box-shadow:0 10px 40px rgba(0,0,0,.1); display:flex; align-items:center; gap:12px; animation:floatCard 3s ease-in-out infinite; }
+@@keyframes floatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.about-check { display:flex; align-items:flex-start; gap:14px; padding:13px 16px; border-radius:12px; margin-bottom:10px; background:#f8faff; border:1px solid rgba(79,70,229,.06); transition:all .3s; }
 .about-check:hover { background:rgba(79,70,229,.05); border-color:rgba(79,70,229,.18); transform:translateX(6px); }
-.about-check-ic {
-    width:34px; height:34px; min-width:34px; border-radius:50%;
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    display:flex; align-items:center; justify-content:center; color:#fff; font-size:.8rem;
-}
-.btn-about {
-    background:linear-gradient(135deg,#4f46e5,#06b6d4); border:none; color:#fff;
-    padding:13px 34px; border-radius:50px; font-weight:600;
-    box-shadow:0 8px 25px rgba(79,70,229,.35);
-    transition:all .3s; text-decoration:none; display:inline-block;
-}
+.about-check-ic { width:34px; height:34px; min-width:34px; border-radius:50%; background:linear-gradient(135deg,#4f46e5,#06b6d4); display:flex; align-items:center; justify-content:center; color:#fff; font-size:.8rem; }
+.btn-about { background:linear-gradient(135deg,#4f46e5,#06b6d4); border:none; color:#fff; padding:13px 34px; border-radius:50px; font-weight:600; box-shadow:0 8px 25px rgba(79,70,229,.35); transition:all .3s; text-decoration:none; display:inline-block; }
 .btn-about:hover { transform:translateY(-3px); box-shadow:0 14px 35px rgba(79,70,229,.5); color:#fff; }
-/* progress bars */
 .skill-bar { margin-bottom:16px; }
 .skill-label { display:flex; justify-content:space-between; font-size:.85rem; font-weight:600; margin-bottom:6px; }
 .skill-track { background:#e2e8f0; border-radius:50px; height:8px; overflow:hidden; }
 .skill-fill { height:100%; border-radius:50px; background:linear-gradient(90deg,#4f46e5,#06b6d4); width:0; transition:width 1.4s ease; }
 </style>
 
-<!-- FEATURES -->
 <div class="features-section" id="features">
     <div class="container">
         <div class="text-center mb-5" data-aos="fade-up">
@@ -251,56 +159,31 @@
         </div>
         <div class="row g-4">
             <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                <div class="feat-card h-100">
-                    <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
-                    <h5 class="fw-bold mb-2">Bank-Level Security</h5>
-                    <p class="text-muted mb-0" style="font-size:.9rem;">256-bit encryption and multi-factor authentication protect your funds 24/7.</p>
-                </div>
+                <div class="feat-card h-100"><div class="feat-icon"><i class="fas fa-shield-alt"></i></div><h5 class="fw-bold mb-2">Bank-Level Security</h5><p class="text-muted mb-0" style="font-size:.9rem;">256-bit encryption and multi-factor authentication protect your funds 24/7.</p></div>
             </div>
             <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
-                <div class="feat-card h-100">
-                    <div class="feat-icon"><i class="fas fa-bolt"></i></div>
-                    <h5 class="fw-bold mb-2">Lightning Fast</h5>
-                    <p class="text-muted mb-0" style="font-size:.9rem;">Transactions processed in milliseconds. No delays, no waiting.</p>
-                </div>
+                <div class="feat-card h-100"><div class="feat-icon"><i class="fas fa-bolt"></i></div><h5 class="fw-bold mb-2">Lightning Fast</h5><p class="text-muted mb-0" style="font-size:.9rem;">Transactions processed in milliseconds. No delays, no waiting.</p></div>
             </div>
             <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                <div class="feat-card h-100">
-                    <div class="feat-icon"><i class="fas fa-dollar-sign"></i></div>
-                    <h5 class="fw-bold mb-2">Ultra Low Fees</h5>
-                    <p class="text-muted mb-0" style="font-size:.9rem;">Industry-lowest fees on all transfers and currency exchanges.</p>
-                </div>
+                <div class="feat-card h-100"><div class="feat-icon"><i class="fas fa-dollar-sign"></i></div><h5 class="fw-bold mb-2">Ultra Low Fees</h5><p class="text-muted mb-0" style="font-size:.9rem;">Industry-lowest fees on all transfers and currency exchanges.</p></div>
             </div>
             <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
-                <div class="feat-card h-100">
-                    <div class="feat-icon"><i class="fas fa-headset"></i></div>
-                    <h5 class="fw-bold mb-2">24/7 Support</h5>
-                    <p class="text-muted mb-0" style="font-size:.9rem;">Our expert team is always available to help you anytime, anywhere.</p>
-                </div>
+                <div class="feat-card h-100"><div class="feat-icon"><i class="fas fa-headset"></i></div><h5 class="fw-bold mb-2">24/7 Support</h5><p class="text-muted mb-0" style="font-size:.9rem;">Our expert team is always available to help you anytime, anywhere.</p></div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ABOUT -->
 <div class="about-section" id="about">
     <div class="container">
         <div class="row g-5 align-items-center">
             <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
                 <div class="about-img-outer">
                     <img src="~/img/about.png" alt="About CryptoCoin" />
-                    <div class="about-exp-badge">
-                        <div class="num">5+</div>
-                        <div class="lbl">YEARS<br/>EXPERIENCE</div>
-                    </div>
+                    <div class="about-exp-badge"><div class="num">5+</div><div class="lbl">YEARS<br/>EXPERIENCE</div></div>
                     <div class="about-float-card d-none d-md-flex">
-                        <div style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#06b6d4);border-radius:10px;display:flex;align-items:center;justify-content:center;">
-                            <i class="fas fa-chart-line text-white"></i>
-                        </div>
-                        <div>
-                            <div style="font-weight:700;font-size:.9rem;">+24.5%</div>
-                            <div style="font-size:.72rem;color:#64748b;">Monthly Growth</div>
-                        </div>
+                        <div style="width:40px;height:40px;background:linear-gradient(135deg,#4f46e5,#06b6d4);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-chart-line text-white"></i></div>
+                        <div><div style="font-weight:700;font-size:.9rem;">+24.5%</div><div style="font-size:.72rem;color:#64748b;">Monthly Growth</div></div>
                     </div>
                 </div>
             </div>
@@ -308,113 +191,62 @@
                 <span class="section-badge">About Us</span>
                 <h2 class="display-6 fw-bold mt-3 mb-3">We Are The Most <span style="color:#4f46e5;">Trusted</span> Crypto Platform</h2>
                 <p class="text-muted mb-4" style="line-height:1.9;">CryptoCoin is a next-generation digital banking and cryptocurrency platform providing secure, fast, and transparent financial services to users worldwide.</p>
-                <div class="about-check" data-aos="fade-left" data-aos-delay="200">
-                    <div class="about-check-ic"><i class="fas fa-check"></i></div>
-                    <div><div class="fw-semibold">Secure Transactions</div><div class="text-muted" style="font-size:.83rem;">End-to-end encrypted with military-grade security protocols.</div></div>
-                </div>
-                <div class="about-check" data-aos="fade-left" data-aos-delay="280">
-                    <div class="about-check-ic"><i class="fas fa-check"></i></div>
-                    <div><div class="fw-semibold">Real-time Tracking</div><div class="text-muted" style="font-size:.83rem;">Monitor all your transactions live with instant notifications.</div></div>
-                </div>
-                <div class="about-check" data-aos="fade-left" data-aos-delay="360">
-                    <div class="about-check-ic"><i class="fas fa-check"></i></div>
-                    <div><div class="fw-semibold">Multi-currency Support</div><div class="text-muted" style="font-size:.83rem;">Trade 20+ cryptocurrencies and fiat currencies seamlessly.</div></div>
-                </div>
-                <div class="about-check" data-aos="fade-left" data-aos-delay="440">
-                    <div class="about-check-ic"><i class="fas fa-check"></i></div>
-                    <div><div class="fw-semibold">Instant Transfers</div><div class="text-muted" style="font-size:.83rem;">Send money globally in seconds with zero delays.</div></div>
-                </div>
+                <div class="about-check" data-aos="fade-left" data-aos-delay="200"><div class="about-check-ic"><i class="fas fa-check"></i></div><div><div class="fw-semibold">Secure Transactions</div><div class="text-muted" style="font-size:.83rem;">End-to-end encrypted with military-grade security protocols.</div></div></div>
+                <div class="about-check" data-aos="fade-left" data-aos-delay="280"><div class="about-check-ic"><i class="fas fa-check"></i></div><div><div class="fw-semibold">Real-time Tracking</div><div class="text-muted" style="font-size:.83rem;">Monitor all your transactions live with instant notifications.</div></div></div>
+                <div class="about-check" data-aos="fade-left" data-aos-delay="360"><div class="about-check-ic"><i class="fas fa-check"></i></div><div><div class="fw-semibold">Multi-currency Support</div><div class="text-muted" style="font-size:.83rem;">Trade 20+ cryptocurrencies and fiat currencies seamlessly.</div></div></div>
+                <div class="about-check" data-aos="fade-left" data-aos-delay="440"><div class="about-check-ic"><i class="fas fa-check"></i></div><div><div class="fw-semibold">Instant Transfers</div><div class="text-muted" style="font-size:.83rem;">Send money globally in seconds with zero delays.</div></div></div>
                 <div class="mt-4 mb-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="skill-bar">
-                        <div class="skill-label"><span>Security</span><span>98%</span></div>
-                        <div class="skill-track"><div class="skill-fill" data-width="98"></div></div>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-label"><span>Transaction Speed</span><span>95%</span></div>
-                        <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-label"><span>Customer Satisfaction</span><span>99%</span></div>
-                        <div class="skill-track"><div class="skill-fill" data-width="99"></div></div>
-                    </div>
+                    <div class="skill-bar"><div class="skill-label"><span>Security</span><span>98%</span></div><div class="skill-track"><div class="skill-fill" data-width="98"></div></div></div>
+                    <div class="skill-bar"><div class="skill-label"><span>Transaction Speed</span><span>95%</span></div><div class="skill-track"><div class="skill-fill" data-width="95"></div></div></div>
+                    <div class="skill-bar"><div class="skill-label"><span>Customer Satisfaction</span><span>99%</span></div><div class="skill-track"><div class="skill-fill" data-width="99"></div></div></div>
                 </div>
-                <a asp-controller="Home" asp-action="Register" class="btn-about" data-aos="fade-up" data-aos-delay="400">
-                    <i class="fas fa-arrow-right me-2"></i>Start Your Journey
-                </a>
+                <a asp-controller="Home" asp-action="Register" class="btn-about" data-aos="fade-up" data-aos-delay="400"><i class="fas fa-arrow-right me-2"></i>Start Your Journey</a>
             </div>
         </div>
     </div>
 </div>
 
 <style>
-/* ===== SERVICES ===== */
-.services-section {
-    padding:100px 0;
-    background:#0f172a;
-    position:relative; overflow:hidden;
-}
-.services-section::before {
-    content:''; position:absolute; inset:0;
-    background:
-        radial-gradient(ellipse at 10% 80%, rgba(79,70,229,.2) 0%, transparent 50%),
-        radial-gradient(ellipse at 90% 20%, rgba(6,182,212,.15) 0%, transparent 50%);
-}
+.services-section { padding:100px 0; background:#0f172a; position:relative; overflow:hidden; }
+.services-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 10% 80%,rgba(79,70,229,.2) 0%,transparent 50%),radial-gradient(ellipse at 90% 20%,rgba(6,182,212,.15) 0%,transparent 50%); }
 .services-section .section-badge { background:rgba(79,70,229,.2); border-color:rgba(79,70,229,.35); color:#a5b4fc; }
-/* hexagon grid layout */
 .svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-@media(max-width:991px){ .svc-grid{ grid-template-columns:repeat(2,1fr); } }
-@media(max-width:575px){ .svc-grid{ grid-template-columns:1fr; } }
-.svc-card {
-    background:rgba(255,255,255,.04);
-    border:1px solid rgba(255,255,255,.07);
-    border-radius:24px; padding:36px 28px;
-    backdrop-filter:blur(12px);
-    transition:all .45s cubic-bezier(.25,.8,.25,1);
-    position:relative; overflow:hidden; cursor:pointer;
-}
-.svc-card::before {
-    content:''; position:absolute; inset:0; border-radius:24px;
-    background:linear-gradient(135deg,rgba(79,70,229,.18),rgba(6,182,212,.06));
-    opacity:0; transition:opacity .45s;
-}
-.svc-card::after {
-    content:''; position:absolute; top:-50%; left:-50%;
-    width:200%; height:200%;
-    background:conic-gradient(transparent 0deg, rgba(79,70,229,.08) 60deg, transparent 120deg);
-    animation:spin-glow 6s linear infinite; opacity:0; transition:opacity .45s;
-}
-@keyframes spin-glow { to { transform:rotate(360deg); } }
+@@media(max-width:991px){ .svc-grid{ grid-template-columns:repeat(2,1fr); } }
+@@media(max-width:575px){ .svc-grid{ grid-template-columns:1fr; } }
+.svc-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:24px; padding:36px 28px; transition:all .45s cubic-bezier(.25,.8,.25,1); position:relative; overflow:hidden; cursor:pointer; }
+.svc-card::before { content:''; position:absolute; inset:0; border-radius:24px; background:linear-gradient(135deg,rgba(79,70,229,.18),rgba(6,182,212,.06)); opacity:0; transition:opacity .45s; }
 .svc-card:hover { transform:translateY(-12px) scale(1.02); border-color:rgba(79,70,229,.5); box-shadow:0 24px 60px rgba(79,70,229,.25); }
 .svc-card:hover::before { opacity:1; }
-.svc-card:hover::after { opacity:1; }
-.svc-num {
-    position:absolute; top:20px; right:24px;
-    font-size:3rem; font-weight:900; color:rgba(255,255,255,.04); line-height:1;
-    transition:color .3s;
-}
-.svc-card:hover .svc-num { color:rgba(79,70,229,.15); }
-.svc-icon-wrap {
-    width:70px; height:70px; border-radius:20px;
-    background:linear-gradient(135deg,rgba(79,70,229,.25),rgba(6,182,212,.15));
-    border:1px solid rgba(79,70,229,.25);
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:22px; transition:all .4s; position:relative; z-index:1;
-}
-.svc-card:hover .svc-icon-wrap {
-    background:linear-gradient(135deg,#4f46e5,#06b6d4);
-    border-color:transparent; transform:scale(1.12) rotate(6deg);
-    box-shadow:0 10px 30px rgba(79,70,229,.55);
-}
+.svc-num { position:absolute; top:20px; right:24px; font-size:3rem; font-weight:900; color:rgba(255,255,255,.04); line-height:1; transition:color .3s; }
+.svc-card:hover .svc-num { color:rgba(79,70,229,.2); }
+.svc-icon-wrap { width:70px; height:70px; border-radius:20px; background:linear-gradient(135deg,rgba(79,70,229,.25),rgba(6,182,212,.15)); border:1px solid rgba(79,70,229,.25); display:flex; align-items:center; justify-content:center; margin-bottom:22px; transition:all .4s; position:relative; z-index:1; }
+.svc-card:hover .svc-icon-wrap { background:linear-gradient(135deg,#4f46e5,#06b6d4); border-color:transparent; transform:scale(1.12) rotate(6deg); box-shadow:0 10px 30px rgba(79,70,229,.55); }
 .svc-icon-wrap img { width:34px; filter:brightness(0) invert(1); }
 .svc-card h5 { color:#f1f5f9; font-weight:700; margin-bottom:10px; position:relative; z-index:1; }
 .svc-card p { color:#94a3b8; font-size:.88rem; line-height:1.75; margin:0; position:relative; z-index:1; }
-.svc-link {
-    display:inline-flex; align-items:center; gap:6px;
-    color:#818cf8; font-size:.83rem; font-weight:600;
-    margin-top:18px; text-decoration:none; position:relative; z-index:1;
-    opacity:0; transform:translateY(8px); transition:all .35s;
-}
+.svc-link { display:inline-flex; align-items:center; gap:6px; color:#818cf8; font-size:.83rem; font-weight:600; margin-top:18px; text-decoration:none; position:relative; z-index:1; opacity:0; transform:translateY(8px); transition:all .35s; }
 .svc-card:hover .svc-link { opacity:1; transform:translateY(0); }
+.stats-section { padding:80px 0; background:#f8faff; }
+.stat-card { background:#fff; border-radius:20px; padding:34px 22px; text-align:center; border:1px solid rgba(79,70,229,.08); transition:all .4s; position:relative; overflow:hidden; }
+.stat-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#4f46e5,#06b6d4); transform:scaleX(0); transition:transform .4s; }
+.stat-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(79,70,229,.12); }
+.stat-card:hover::after { transform:scaleX(1); }
+.stat-icon { width:68px; height:68px; border-radius:50%; background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1)); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:1.7rem; color:#4f46e5; transition:all .3s; }
+.stat-card:hover .stat-icon { background:linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; }
+.stat-num { font-size:2.3rem; font-weight:800; color:#0f172a; line-height:1; }
+.stat-lbl { color:#64748b; font-size:.88rem; margin-top:6px; }
+.payments-section { padding:80px 0; background:#fff; }
+.pay-logo { background:#f8faff; border-radius:16px; padding:22px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(79,70,229,.06); transition:all .3s; }
+.pay-logo:hover { transform:translateY(-5px); box-shadow:0 10px 30px rgba(79,70,229,.1); border-color:rgba(79,70,229,.2); }
+.pay-logo img { max-height:52px; filter:grayscale(40%); transition:filter .3s; }
+.pay-logo:hover img { filter:grayscale(0%); }
+.cta-section { padding:80px 0; background:#f8faff; }
+.cta-box { background:linear-gradient(135deg,#0f172a,#1e1b4b); border-radius:28px; padding:70px 40px; text-align:center; position:relative; overflow:hidden; }
+.cta-box::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 25% 50%,rgba(79,70,229,.3) 0%,transparent 55%),radial-gradient(ellipse at 75% 50%,rgba(6,182,212,.2) 0%,transparent 55%); }
+.btn-cta1 { background:linear-gradient(135deg,#f59e0b,#ef4444); border:none; color:#fff; padding:15px 38px; border-radius:50px; font-weight:700; box-shadow:0 8px 25px rgba(245,158,11,.4); transition:all .3s; text-decoration:none; display:inline-block; }
+.btn-cta1:hover { transform:translateY(-3px); box-shadow:0 14px 35px rgba(245,158,11,.55); color:#fff; }
+.btn-cta2 { border:2px solid rgba(255,255,255,.3); color:#fff; padding:15px 38px; border-radius:50px; font-weight:600; background:rgba(255,255,255,.05); transition:all .3s; text-decoration:none; display:inline-block; }
+.btn-cta2:hover { background:rgba(255,255,255,.15); color:#fff; transform:translateY(-3px); }
 </style>
 
 <div class="services-section" id="services">
@@ -425,168 +257,30 @@
             <p class="mt-2" style="color:#94a3b8;max-width:520px;margin:auto;">Comprehensive crypto services designed to make your financial journey seamless and profitable.</p>
         </div>
         <div class="svc-grid">
-            <div data-aos="fade-up" data-aos-delay="100">
-                <div class="svc-card">
-                    <div class="svc-num">01</div>
-                    <div class="svc-icon-wrap"><img src="~/img/icon-2.png" alt="" /></div>
-                    <h5>Currency Wallet</h5>
-                    <p>Store and manage your digital currencies in one secure place with full control and visibility.</p>
-                    <a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="180">
-                <div class="svc-card">
-                    <div class="svc-num">02</div>
-                    <div class="svc-icon-wrap"><img src="~/img/icon-3.png" alt="" /></div>
-                    <h5>Currency Exchange</h5>
-                    <p>Exchange between multiple currencies at the most competitive rates instantly and securely.</p>
-                    <a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="260">
-                <div class="svc-card">
-                    <div class="svc-num">03</div>
-                    <div class="svc-icon-wrap"><img src="~/img/icon-4.png" alt="" /></div>
-                    <h5>Bitcoin Investment</h5>
-                    <p>Invest in Bitcoin and top cryptocurrencies with confidence using our smart investment tools.</p>
-                    <a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="340">
-                <div class="svc-card">
-                    <div class="svc-num">04</div>
-                    <div class="svc-icon-wrap"><img src="~/img/icon-5.png" alt="" /></div>
-                    <h5>Token Sale</h5>
-                    <p>Participate in token sales and ICOs directly from your CryptoCoin account with ease.</p>
-                    <a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="420">
-                <div class="svc-card">
-                    <div class="svc-num">05</div>
-                    <div class="svc-icon-wrap"><img src="~/img/icon-6.png" alt="" /></div>
-                    <h5>Secure Payments</h5>
-                    <p>Send and receive payments globally with end-to-end encryption and instant confirmation.</p>
-                    <a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="500">
-                <div class="svc-card">
-                    <div class="svc-num">06</div>
-                    <div class="svc-icon-wrap"><img src="~/img/icon-7.png" alt="" /></div>
-                    <h5>Transaction History</h5>
-                    <p>Track all your transactions in real-time with detailed reports and analytics dashboard.</p>
-                    <a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+            <div data-aos="fade-up" data-aos-delay="100"><div class="svc-card"><div class="svc-num">01</div><div class="svc-icon-wrap"><img src="~/img/icon-2.png" alt="" /></div><h5>Currency Wallet</h5><p>Store and manage your digital currencies in one secure place with full control.</p><a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+            <div data-aos="fade-up" data-aos-delay="180"><div class="svc-card"><div class="svc-num">02</div><div class="svc-icon-wrap"><img src="~/img/icon-3.png" alt="" /></div><h5>Currency Exchange</h5><p>Exchange between multiple currencies at the most competitive rates instantly.</p><a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+            <div data-aos="fade-up" data-aos-delay="260"><div class="svc-card"><div class="svc-num">03</div><div class="svc-icon-wrap"><img src="~/img/icon-4.png" alt="" /></div><h5>Bitcoin Investment</h5><p>Invest in Bitcoin and top cryptocurrencies with confidence using smart tools.</p><a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+            <div data-aos="fade-up" data-aos-delay="340"><div class="svc-card"><div class="svc-num">04</div><div class="svc-icon-wrap"><img src="~/img/icon-5.png" alt="" /></div><h5>Token Sale</h5><p>Participate in token sales and ICOs directly from your CryptoCoin account.</p><a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+            <div data-aos="fade-up" data-aos-delay="420"><div class="svc-card"><div class="svc-num">05</div><div class="svc-icon-wrap"><img src="~/img/icon-6.png" alt="" /></div><h5>Secure Payments</h5><p>Send and receive payments globally with end-to-end encryption.</p><a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+            <div data-aos="fade-up" data-aos-delay="500"><div class="svc-card"><div class="svc-num">06</div><div class="svc-icon-wrap"><img src="~/img/icon-7.png" alt="" /></div><h5>Transaction History</h5><p>Track all your transactions in real-time with detailed reports and analytics.</p><a href="#" class="svc-link">Explore <i class="fas fa-arrow-right"></i></a></div></div>
         </div>
     </div>
 </div>
 
-<style>
-/* ===== STATS ===== */
-.stats-section { padding:80px 0; background:#f8faff; }
-.stat-card {
-    background:#fff; border-radius:20px; padding:34px 22px; text-align:center;
-    border:1px solid rgba(79,70,229,.08);
-    transition:all .4s; position:relative; overflow:hidden;
-}
-.stat-card::after {
-    content:''; position:absolute; bottom:0; left:0; right:0; height:4px;
-    background:linear-gradient(90deg,#4f46e5,#06b6d4);
-    transform:scaleX(0); transition:transform .4s;
-}
-.stat-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(79,70,229,.12); }
-.stat-card:hover::after { transform:scaleX(1); }
-.stat-icon {
-    width:68px; height:68px; border-radius:50%;
-    background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1));
-    display:flex; align-items:center; justify-content:center;
-    margin:0 auto 18px; font-size:1.7rem; color:#4f46e5; transition:all .3s;
-}
-.stat-card:hover .stat-icon { background:linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; }
-.stat-num { font-size:2.3rem; font-weight:800; color:#0f172a; line-height:1; }
-.stat-lbl { color:#64748b; font-size:.88rem; margin-top:6px; }
-/* ===== PAYMENTS ===== */
-.payments-section { padding:80px 0; background:#fff; }
-.pay-logo {
-    background:#f8faff; border-radius:16px; padding:22px;
-    display:flex; align-items:center; justify-content:center;
-    border:1px solid rgba(79,70,229,.06); transition:all .3s;
-}
-.pay-logo:hover { transform:translateY(-5px); box-shadow:0 10px 30px rgba(79,70,229,.1); border-color:rgba(79,70,229,.2); }
-.pay-logo img { max-height:52px; filter:grayscale(40%); transition:filter .3s; }
-.pay-logo:hover img { filter:grayscale(0%); }
-/* ===== CTA ===== */
-.cta-section { padding:80px 0; background:#f8faff; }
-.cta-box {
-    background:linear-gradient(135deg,#0f172a,#1e1b4b);
-    border-radius:28px; padding:70px 40px; text-align:center;
-    position:relative; overflow:hidden;
-}
-.cta-box::before {
-    content:''; position:absolute; inset:0;
-    background:radial-gradient(ellipse at 25% 50%,rgba(79,70,229,.3) 0%,transparent 55%),
-               radial-gradient(ellipse at 75% 50%,rgba(6,182,212,.2) 0%,transparent 55%);
-}
-.btn-cta1 {
-    background:linear-gradient(135deg,#f59e0b,#ef4444); border:none; color:#fff;
-    padding:15px 38px; border-radius:50px; font-weight:700;
-    box-shadow:0 8px 25px rgba(245,158,11,.4);
-    transition:all .3s; text-decoration:none; display:inline-block;
-}
-.btn-cta1:hover { transform:translateY(-3px); box-shadow:0 14px 35px rgba(245,158,11,.55); color:#fff; }
-.btn-cta2 {
-    border:2px solid rgba(255,255,255,.3); color:#fff; padding:15px 38px;
-    border-radius:50px; font-weight:600; background:rgba(255,255,255,.05);
-    transition:all .3s; text-decoration:none; display:inline-block;
-}
-.btn-cta2:hover { background:rgba(255,255,255,.15); color:#fff; transform:translateY(-3px); }
-</style>
-
-<!-- STATS -->
 <div class="stats-section">
     <div class="container">
         <div class="row g-4">
-            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-users"></i></div>
-                    <div class="stat-num counter" data-target="50000">0</div>
-                    <div class="stat-lbl">Active Users</div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
-                    <div class="stat-num counter" data-target="1000000">0</div>
-                    <div class="stat-lbl">Transactions</div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
-                    <div class="stat-num counter" data-target="20">0</div>
-                    <div class="stat-lbl">Currencies</div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-globe"></i></div>
-                    <div class="stat-num counter" data-target="100">0</div>
-                    <div class="stat-lbl">Countries</div>
-                </div>
-            </div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100"><div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-num counter" data-target="50000">0</div><div class="stat-lbl">Active Users</div></div></div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200"><div class="stat-card"><div class="stat-icon"><i class="fas fa-exchange-alt"></i></div><div class="stat-num counter" data-target="1000000">0</div><div class="stat-lbl">Transactions</div></div></div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300"><div class="stat-card"><div class="stat-icon"><i class="fas fa-coins"></i></div><div class="stat-num counter" data-target="20">0</div><div class="stat-lbl">Currencies</div></div></div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400"><div class="stat-card"><div class="stat-icon"><i class="fas fa-globe"></i></div><div class="stat-num counter" data-target="100">0</div><div class="stat-lbl">Countries</div></div></div>
         </div>
     </div>
 </div>
 
-<!-- PAYMENTS -->
 <div class="payments-section">
     <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-            <span class="section-badge">Payment Methods</span>
-            <h2 class="display-6 fw-bold mt-3">We Accept All Major Payments</h2>
-        </div>
+        <div class="text-center mb-5" data-aos="fade-up"><span class="section-badge">Payment Methods</span><h2 class="display-6 fw-bold mt-3">We Accept All Major Payments</h2></div>
         <div class="row g-4 justify-content-center" data-aos="fade-up" data-aos-delay="100">
             <div class="col-6 col-md-3"><div class="pay-logo"><img src="~/img/payment-1.png" alt="" /></div></div>
             <div class="col-6 col-md-3"><div class="pay-logo"><img src="~/img/payment-2.png" alt="" /></div></div>
@@ -596,7 +290,6 @@
     </div>
 </div>
 
-<!-- CTA -->
 <div class="cta-section">
     <div class="container">
         <div class="cta-box" data-aos="zoom-in">
@@ -615,7 +308,6 @@
 
 @section Scripts {
 <script>
-// Particles
 (function(){
     var c=document.getElementById('p1');
     if(!c)return;
@@ -627,47 +319,10 @@
         c.appendChild(p);
     }
 })();
-
-// Hero Swiper
-var heroSwiper = new Swiper('.hero-swiper',{
-    loop:true,
-    speed:900,
-    autoplay:{ delay:5000, disableOnInteraction:false },
-    effect:'slide',
-    navigation:{ nextEl:'.swiper-button-next', prevEl:'.swiper-button-prev' },
-    pagination:{ el:'.swiper-pagination', clickable:true }
-});
-
-// Skill bars — trigger when in view
-function animateSkills(){
-    document.querySelectorAll('.skill-fill').forEach(function(el){
-        var rect=el.getBoundingClientRect();
-        if(rect.top < window.innerHeight-60 && !el.dataset.done){
-            el.style.width=el.dataset.width+'%';
-            el.dataset.done='1';
-        }
-    });
-}
-window.addEventListener('scroll', animateSkills);
-animateSkills();
-
-// Counter animation
-function animateCounters(){
-    document.querySelectorAll('.counter').forEach(function(el){
-        var rect=el.getBoundingClientRect();
-        if(rect.top < window.innerHeight-60 && !el.dataset.done){
-            el.dataset.done='1';
-            var target=+el.dataset.target, duration=1800, step=target/duration*16;
-            var cur=0;
-            var t=setInterval(function(){
-                cur+=step;
-                if(cur>=target){ cur=target; clearInterval(t); }
-                el.textContent = cur>=1000 ? (cur>=1000000?(cur/1000000).toFixed(1)+'M+':(Math.round(cur/1000))+'K+') : Math.round(cur)+(target<=100?'+':'');
-            },16);
-        }
-    });
-}
-window.addEventListener('scroll', animateCounters);
-animateCounters();
+new Swiper('.hero-swiper',{loop:true,speed:900,autoplay:{delay:5000,disableOnInteraction:false},navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'},pagination:{el:'.swiper-pagination',clickable:true}});
+function animateSkills(){document.querySelectorAll('.skill-fill').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight-60&&!el.dataset.done){el.style.width=el.dataset.width+'%';el.dataset.done='1';}});}
+window.addEventListener('scroll',animateSkills);animateSkills();
+function animateCounters(){document.querySelectorAll('.counter').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight-60&&!el.dataset.done){el.dataset.done='1';var t=+el.dataset.target,s=t/1800*16,c=0;var iv=setInterval(function(){c+=s;if(c>=t){c=t;clearInterval(iv);}el.textContent=c>=1000000?(c/1000000).toFixed(1)+'M+':c>=1000?Math.round(c/1000)+'K+':Math.round(c)+(t<=100?'+':'');},16);}});}
+window.addEventListener('scroll',animateCounters);animateCounters();
 </script>
 }
