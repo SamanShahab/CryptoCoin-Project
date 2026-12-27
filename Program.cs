@@ -31,11 +31,11 @@ using (var scope = app.Services.CreateScope())
 
     if (!db.Users.Any(u => u.Email == "admin@cryptocoin.com"))
     {
-        db.Users.Add(new WebApplication1.Models.UsersModel
+        var hasher = new Microsoft.AspNetCore.Identity.PasswordHasher<WebApplication1.Models.UsersModel>();
+        var admin = new WebApplication1.Models.UsersModel
         {
             Name = "Admin",
             Email = "admin@cryptocoin.com",
-            Password = "Admin@123",
             Gender = "Male",
             Contact = "0000000000",
             PostalCode = "00000",
@@ -43,7 +43,9 @@ using (var scope = app.Services.CreateScope())
             Status = "Admin",
             AccountNumber = "000000000000",
             Balance = 0
-        });
+        };
+        admin.Password = hasher.HashPassword(admin, "Admin@123");
+        db.Users.Add(admin);
         db.SaveChanges();
     }
 }
