@@ -24,10 +24,10 @@ namespace WebApplication1.Controllers
         public IActionResult GetCode()
         {
             var id = HttpContext.Session.GetInt32("userid");
-           var user = db.Users.FirstOrDefault(a=>a.Id == id);
-            var code = new Random().Next(0001,9999);
-            sms.SendSms(user.Contact, $"your otp code is {code}");
-			email.SendEmail(user.Email, "otp password ", $"your otp code is {code}");
+            var user = db.Users.FirstOrDefault(a=>a.Id == id);
+            var code = new Random().Next(1000,9999);
+            try { sms.SendSms(user.Contact, $"Your OTP code is: {code}"); } catch { }
+            try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch { }
             TransactionModel tran = new TransactionModel() { 
             BankName="",
             AccountNumber=user.AccountNumber,
@@ -38,8 +38,7 @@ namespace WebApplication1.Controllers
             };
             db.Transaction.Add(tran);
             db.SaveChanges();
-
-            return Json(user);
+            return Json(new { success = true });
         }
 
 		public IActionResult Users()
