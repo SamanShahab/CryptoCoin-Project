@@ -22,6 +22,7 @@ namespace WebApplication1.Controllers
         }
        
         [HttpPost]
+        [IgnoreAntiforgeryToken]
         public IActionResult GetCode()
         {
             var id = HttpContext.Session.GetInt32("userid");
