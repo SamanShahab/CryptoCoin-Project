@@ -40,7 +40,7 @@ namespace WebApplication1.Controllers
                     Reason = "",
                     Amount = 0,
                     Code = code,
-                    Date = DateTime.Now,
+                    Date = DateTime.UtcNow,
                 };
                 db.Transaction.Add(tran);
                 db.SaveChanges();
