@@ -126,7 +126,10 @@ document.getElementById('getOtpBtn').addEventListener('click', function () {
             'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
         }
     })
-        .then(function (r) { return r.json(); })
+        .then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+        })
         .then(function () {
             status.className = 'otp-status sent';
             status.innerHTML = '<i class="fas fa-check-circle me-1"></i>OTP sent to your registered phone & email!';
@@ -139,9 +142,9 @@ document.getElementById('getOtpBtn').addEventListener('click', function () {
                 if (count < 0) { clearInterval(timer); btn.disabled = false; btn.innerHTML = '<i class="fas fa-redo"></i> Resend OTP'; }
             }, 1000);
         })
-        .catch(function () {
+        .catch(function (err) {
             status.className = 'otp-status error';
-            status.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Failed to send OTP. Try again.';
+            status.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Failed: ' + err.message;
             btn.disabled = false;
             btn.innerHTML = '<i class="fas fa-sms"></i> Get OTP';
         });
