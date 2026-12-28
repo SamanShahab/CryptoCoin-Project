@@ -4,7 +4,6 @@
     ViewBag.Title = "Dashboard";
 }
 
-<!-- Page Header -->
 <div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-3">
     <div>
         <h4>Dashboard</h4>
@@ -18,16 +17,13 @@
     }
 </div>
 
-<!-- Stat Cards -->
 <div class="row g-4 mb-4">
     <div class="col-xl-3 col-sm-6">
         <div class="stat-card">
             <div class="stat-icon blue"><i class="fas fa-wallet"></i></div>
             <div class="stat-label">Total Balance</div>
             <div class="stat-value">$@Model.user.Balance?.ToString("N2")</div>
-            <div class="stat-sub mt-2">
-                <span class="stat-trend up"><i class="fas fa-arrow-up"></i> Available</span>
-            </div>
+            <div class="stat-sub mt-2"><span class="stat-trend up"><i class="fas fa-arrow-up"></i> Available</span></div>
         </div>
     </div>
     <div class="col-xl-3 col-sm-6">
@@ -56,7 +52,6 @@
     </div>
 </div>
 
-<!-- Transaction Table -->
 <div class="table-card">
     <div class="table-card-header">
         <div>
@@ -75,8 +70,9 @@
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Account Number</th>
-                    <th>Bank Name</th>
+                    <th>Type</th>
+                    <th>User</th>
+                    <th>Bank</th>
                     <th>Reason</th>
                     <th>Amount</th>
                     <th>Date</th>
@@ -86,7 +82,7 @@
                 @if (!Model.trans.Any())
                 {
                     <tr>
-                        <td colspan="6">
+                        <td colspan="7">
                             <div class="empty-state">
                                 <i class="fas fa-inbox d-block"></i>
                                 <p>No transactions yet. <a asp-controller="Main" asp-action="NewTransaction" style="color:#4f46e5;font-weight:600;">Make your first transfer</a></p>
@@ -95,14 +91,39 @@
                     </tr>
                 }
                 @{ int i = 1; }
-                @foreach (var t in Model.trans.OrderByDescending(x => x.Date))
+                @foreach (var t in Model.trans)
                 {
+                    bool isSent = t.SenderAccountNumber == Model.user.AccountNumber;
+                    string otherAccNum = isSent ? t.AccountNumber : t.SenderAccountNumber;
+                    var otherUser = Model.users?.FirstOrDefault(u => u.AccountNumber == otherAccNum);
                     <tr>
                         <td style="color:#94a3b8;font-size:.8rem;">@i</td>
-                        <td><span class="acc-num">@t.AccountNumber</span></td>
+                        <td>
+                            @if (isSent)
+                            {
+                                <span style="background:#fee2e2;color:#ef4444;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:600;"><i class="fas fa-arrow-up me-1"></i>Sent</span>
+                            }
+                            else
+                            {
+                                <span style="background:#f0fdf4;color:#16a34a;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:600;"><i class="fas fa-arrow-down me-1"></i>Received</span>
+                            }
+                        </td>
+                        <td>
+                            <div style="font-weight:600;font-size:.88rem;">@(otherUser?.Name ?? "Unknown")</div>
+                            <div style="font-size:.75rem;color:#94a3b8;font-family:monospace;">@otherAccNum</div>
+                        </td>
                         <td><span class="bank-badge"><span class="bank-dot"></span>@t.BankName</span></td>
                         <td>@t.Reason</td>
-                        <td><span class="amount-pill">-$@t.Amount</span></td>
+                        <td>
+                            @if (isSent)
+                            {
+                                <span class="amount-pill">-$@t.Amount</span>
+                            }
+                            else
+                            {
+                                <span class="amount-pill credit">+$@t.Amount</span>
+                            }
+                        </td>
                         <td><span class="date-text"><i class="fas fa-calendar-alt me-1"></i>@t.Date.ToString("dd MMM yyyy")</span></td>
                     </tr>
                     i++;

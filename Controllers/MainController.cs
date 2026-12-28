@@ -16,7 +16,10 @@ namespace WebApplication1.Controllers
             if (id == null) return RedirectToAction("Login", "Home");
             var data = db.Users.FirstOrDefault(a=>a.Id==id);
             if (data == null) return RedirectToAction("Login", "Home");
-            var trans = db.Transaction.Where(a => a.AccountNumber == data.AccountNumber).ToList();
+            var trans = db.Transaction
+                .Where(a => (a.SenderAccountNumber == data.AccountNumber || a.AccountNumber == data.AccountNumber) && a.Amount > 0)
+                .OrderByDescending(a => a.Date)
+                .ToList();
             DataViewModel model = new DataViewModel() {
             user=data,
             trans= trans,
