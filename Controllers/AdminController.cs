@@ -10,11 +10,13 @@ namespace WebApplication1.Controllers
 		private Mydbcontext db;
 		private EmailService email;
 		private SmsService sms;
-		public AdminController(Mydbcontext mydb, EmailService e, SmsService mysms)
+		private IConfiguration config;
+		public AdminController(Mydbcontext mydb, EmailService e, SmsService mysms, IConfiguration cfg)
 		{
 			db = mydb;
 			email = e;
 			sms = mysms;
+			config = cfg;
 		}
 		public IActionResult Index()
         {
@@ -32,9 +34,11 @@ namespace WebApplication1.Controllers
                 if (user == null) return Json(new { success = false, error = "Not logged in" });
                 var code = new Random().Next(1000, 9999);
                 string emailError = null;
-                var apiKey = Environment.GetEnvironmentVariable("SendGrid__ApiKey");
+                var apiKey = Environment.GetEnvironmentVariable("SendGrid__ApiKey") 
+                    ?? config["SendGrid:ApiKey"]
+                    ?? config["SendGrid__ApiKey"];
                 if (string.IsNullOrEmpty(apiKey))
-                    return Json(new { success = false, error = "SendGrid__ApiKey env var is: '" + (apiKey ?? "NULL") + "'" });
+                    return Json(new { success = false, error = "API Key not found. Config keys: " + string.Join(", ", ((IConfigurationRoot)config).AsEnumerable().Select(k => k.Key).Where(k => k.Contains("Send")).Take(5)) });
                 try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch (Exception emailEx) { emailError = emailEx.Message; }
                 TransactionModel tran = new TransactionModel()
                 {
