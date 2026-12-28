@@ -22,7 +22,7 @@ namespace WebApplication1.Controllers
         {
             return View();
         }
-       
+
         [HttpPost]
         [IgnoreAntiforgeryToken]
         public IActionResult GetCode()
@@ -33,25 +33,16 @@ namespace WebApplication1.Controllers
                 var user = db.Users.FirstOrDefault(a => a.Id == id);
                 if (user == null) return Json(new { success = false, error = "Not logged in" });
                 var code = new Random().Next(1000, 9999);
-                string emailError = null;
-                try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch (Exception emailEx) { emailError = emailEx.Message; }
-                TransactionModel tran = new TransactionModel()
-                {
-                    BankName = "",
-                    AccountNumber = user.AccountNumber,
-                    Reason = "",
-                    Amount = 0,
-                    Code = code,
-                    Date = DateTime.UtcNow,
-                };
-                db.Transaction.Add(tran);
+                try { sms.SendSms(user.Contact, $"Your OTP code is: {code}"); } catch { }
+                string emailErr = null;
+                try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: {code}"); } catch (Exception ex) { emailErr = ex.Message; }
+                db.Transaction.Add(new TransactionModel() { BankName = "", AccountNumber = user.AccountNumber, Reason = "", Amount = 0, Code = code, Date = DateTime.UtcNow });
                 db.SaveChanges();
-                return Json(new { success = true, emailError = emailError });
+                return Json(new { success = true, emailError = emailErr });
             }
             catch (Exception ex)
             {
-                var inner = ex.InnerException?.Message ?? ex.Message;
-                return Json(new { success = false, error = inner });
+                return Json(new { success = false, error = ex.InnerException?.Message ?? ex.Message });
             }
         }
 
@@ -61,7 +52,6 @@ namespace WebApplication1.Controllers
 			return View(users);
 		}
 
-		// ── Add User ──
 		public IActionResult AddUser() => View();
 
 		[HttpPost]
@@ -87,7 +77,6 @@ namespace WebApplication1.Controllers
 			return View(user);
 		}
 
-		// ── Edit User ──
 		public IActionResult EditUser(int id)
 		{
 			var user = db.Users.FirstOrDefault(a => a.Id == id);
@@ -100,7 +89,6 @@ namespace WebApplication1.Controllers
 		{
 			var existing = db.Users.FirstOrDefault(a => a.Id == user.Id);
 			if (existing == null) return RedirectToAction("Users");
-
 			existing.Name = user.Name;
 			existing.Email = user.Email;
 			existing.Contact = user.Contact;
@@ -109,19 +97,16 @@ namespace WebApplication1.Controllers
 			existing.Address = user.Address;
 			existing.Status = user.Status;
 			existing.Balance = user.Balance;
-
 			if (!string.IsNullOrEmpty(user.Password))
 			{
 				var hasher = new PasswordHasher<UsersModel>();
 				existing.Password = hasher.HashPassword(existing, user.Password);
 			}
-
 			db.Users.Update(existing);
 			db.SaveChanges();
 			return RedirectToAction("Users");
 		}
 
-		// ── Delete User ──
 		public IActionResult DeleteUser(int id)
 		{
 			var user = db.Users.FirstOrDefault(a => a.Id == id);
