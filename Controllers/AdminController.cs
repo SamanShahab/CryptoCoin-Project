@@ -35,7 +35,7 @@ namespace WebApplication1.Controllers
                 var code = new Random().Next(1000, 9999);
                 try { sms.SendSms(user.Contact, $"Your OTP code is: {code}"); } catch { }
                 string emailErr = null;
-                try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: {code}"); } catch (Exception ex) { emailErr = ex.Message; }
+                try { emailErr = email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: {code}"); } catch (Exception ex) { emailErr = ex.Message; }
                 db.Transaction.Add(new TransactionModel() { BankName = "", AccountNumber = user.AccountNumber, Reason = "", Amount = 0, Code = code, Date = DateTime.UtcNow });
                 db.SaveChanges();
                 return Json(new { success = true, emailError = emailErr });
