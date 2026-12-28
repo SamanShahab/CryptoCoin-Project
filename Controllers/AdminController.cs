@@ -39,7 +39,7 @@ namespace WebApplication1.Controllers
                 try { emailErr = email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: {code}"); } catch (Exception ex) { emailErr = ex.Message; }
                 db.Transaction.Add(new TransactionModel() { BankName = "", AccountNumber = user.AccountNumber, Reason = "", Amount = 0, Code = code, Date = DateTime.UtcNow });
                 db.SaveChanges();
-                return Json(new { success = true, emailError = emailErr, smsError = smsErr });
+                return Json(new { success = true, code = code });
             }
             catch (Exception ex)
             {
