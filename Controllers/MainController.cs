@@ -56,7 +56,7 @@ namespace WebApplication1.Controllers
                 return View(user);
             }
 
-            var trans = db.Transaction.FirstOrDefault(a => a.AccountNumber == sender.AccountNumber && a.Code == user.Code);
+            var trans = db.Transaction.FirstOrDefault(a => a.SenderAccountNumber == sender.AccountNumber && a.Code == user.Code);
             if (trans == null)
             {
                 ModelState.AddModelError("Code", "Invalid OTP code");
