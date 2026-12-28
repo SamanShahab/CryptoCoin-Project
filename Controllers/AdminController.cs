@@ -34,11 +34,7 @@ namespace WebApplication1.Controllers
                 if (user == null) return Json(new { success = false, error = "Not logged in" });
                 var code = new Random().Next(1000, 9999);
                 string emailError = null;
-                var apiKey = Environment.GetEnvironmentVariable("SendGrid__ApiKey") 
-                    ?? config["SendGrid:ApiKey"]
-                    ?? config["SendGrid__ApiKey"];
-                if (string.IsNullOrEmpty(apiKey))
-                    return Json(new { success = false, error = "API Key not found. Config keys: " + string.Join(", ", ((IConfigurationRoot)config).AsEnumerable().Select(k => k.Key).Where(k => k.Contains("Send")).Take(5)) });
+                string emailError = null;
                 try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch (Exception emailEx) { emailError = emailEx.Message; }
                 TransactionModel tran = new TransactionModel()
                 {
