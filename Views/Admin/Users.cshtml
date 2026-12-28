@@ -64,6 +64,10 @@
                         </td>
                         <td>
                             <div style="display:flex;gap:8px;">
+                                <a asp-controller="Admin" asp-action="UserTransactions" asp-route-id="@u.Id"
+                                   style="background:#e0f2fe;color:#0284c7;padding:6px 14px;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                                    <i class="fas fa-history"></i> Transactions
+                                </a>
                                 <a asp-controller="Admin" asp-action="EditUser" asp-route-id="@u.Id"
                                    style="background:#ede9fe;color:#4f46e5;padding:6px 14px;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
                                     <i class="fas fa-edit"></i> Edit

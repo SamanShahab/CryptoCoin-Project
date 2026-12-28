@@ -53,6 +53,20 @@ namespace WebApplication1.Controllers
 			return View(users);
 		}
 
+		public IActionResult UserTransactions(int id)
+		{
+			var user = db.Users.FirstOrDefault(u => u.Id == id);
+			if (user == null) return RedirectToAction("Users");
+			var txns = db.Transaction
+				.Where(t => (t.SenderAccountNumber == user.AccountNumber || t.AccountNumber == user.AccountNumber) && t.Amount > 0)
+				.OrderByDescending(t => t.Date)
+				.ToList();
+			var allUsers = db.Users.ToList();
+			ViewBag.TargetUser = user;
+			ViewBag.AllUsers = allUsers;
+			return View(txns);
+		}
+
 		public IActionResult AddUser() => View();
 
 		[HttpPost]

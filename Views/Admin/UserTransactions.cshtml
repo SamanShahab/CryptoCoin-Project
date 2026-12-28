@@ -1,0 +1,85 @@
+@model List<WebApplication1.Models.TransactionModel>
+@{
+    Layout = "MainLayout";
+    var targetUser = ViewBag.TargetUser as WebApplication1.Models.UsersModel;
+    var allUsers = ViewBag.AllUsers as List<WebApplication1.Models.UsersModel>;
+    ViewBag.Title = targetUser.Name + " - Transactions";
+}
+
+<div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div>
+        <h4>@targetUser.Name's Transactions</h4>
+        <p>Account: @targetUser.AccountNumber &nbsp;|&nbsp; Balance: <strong style="color:#10b981;">$@targetUser.Balance</strong></p>
+    </div>
+    <a asp-controller="Admin" asp-action="Users" style="background:#f1f5f9;color:#475569;padding:8px 18px;border-radius:10px;font-size:.85rem;font-weight:600;text-decoration:none;">
+        <i class="fas fa-arrow-left me-1"></i> Back to Users
+    </a>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <h6><i class="fas fa-exchange-alt me-2" style="color:#4f46e5;"></i>Transaction History <span style="background:#ede9fe;color:#4f46e5;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600;margin-left:8px;">@Model.Count</span></h6>
+    </div>
+    <div style="overflow-x:auto;">
+        <table class="cc-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Type</th>
+                    <th>Other Party</th>
+                    <th>Bank</th>
+                    <th>Reason</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <i class="fas fa-exchange-alt"></i>
+                                <p>No transactions found</p>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var t = Model[i];
+                    bool isSent = t.SenderAccountNumber == targetUser.AccountNumber;
+                    var otherAccNum = isSent ? t.AccountNumber : t.SenderAccountNumber;
+                    var otherUser = allUsers?.FirstOrDefault(u => u.AccountNumber == otherAccNum);
+                    <tr>
+                        <td style="color:#94a3b8;font-size:.85rem;">@(i + 1)</td>
+                        <td>
+                            @if (isSent)
+                            {
+                                <span style="background:#fee2e2;color:#ef4444;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600;">
+                                    <i class="fas fa-arrow-up me-1"></i>Sent
+                                </span>
+                            }
+                            else
+                            {
+                                <span style="background:#dcfce7;color:#16a34a;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600;">
+                                    <i class="fas fa-arrow-down me-1"></i>Received
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <div style="font-weight:600;color:#1e293b;font-size:.88rem;">@(otherUser?.Name ?? "Unknown")</div>
+                            <div style="color:#94a3b8;font-size:.78rem;">@otherAccNum</div>
+                        </td>
+                        <td style="color:#475569;font-size:.88rem;">@t.BankName</td>
+                        <td style="color:#475569;font-size:.88rem;">@t.Reason</td>
+                        <td style="font-weight:700;@(isSent ? "color:#ef4444;" : "color:#10b981;")">
+                            @(isSent ? "-" : "+")$@t.Amount
+                        </td>
+                        <td style="color:#94a3b8;font-size:.82rem;">@t.Date.ToString("MMM dd, yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

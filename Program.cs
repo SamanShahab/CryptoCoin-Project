@@ -26,7 +26,6 @@ app.UseSession();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<Mydbcontext>();
-    db.Database.EnsureDeleted();
     db.Database.EnsureCreated();
 
     if (!db.Users.Any(u => u.Email == "admin@cryptocoin.com"))
