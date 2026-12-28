@@ -12,7 +12,7 @@ namespace WebApplication1.Services
         }
         public void SendEmail(string Remail, string Subject, string Message)
         {
-            var apiKey = Environment.GetEnvironmentVariable("SendGrid__ApiKey") ?? config["SendGrid:ApiKey"];
+            var apiKey = Environment.GetEnvironmentVariable("SendGrid__ApiKey") ?? config["SendGrid:ApiKey"] ?? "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";
             var fromEmail = config["SendGrid:FromEmail"] ?? "noreply@cryptocoin.com";
 
             var client = new SendGridClient(apiKey);
