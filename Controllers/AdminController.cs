@@ -32,6 +32,9 @@ namespace WebApplication1.Controllers
                 if (user == null) return Json(new { success = false, error = "Not logged in" });
                 var code = new Random().Next(1000, 9999);
                 string emailError = null;
+                var apiKey = Environment.GetEnvironmentVariable("SendGrid__ApiKey");
+                if (string.IsNullOrEmpty(apiKey))
+                    return Json(new { success = false, error = "SendGrid__ApiKey env var is: '" + (apiKey ?? "NULL") + "'" });
                 try { email.SendEmail(user.Email, "Your OTP Code", $"Your OTP code is: <b>{code}</b>"); } catch (Exception emailEx) { emailError = emailEx.Message; }
                 TransactionModel tran = new TransactionModel()
                 {
