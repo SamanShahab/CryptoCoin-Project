@@ -1,5 +1,5 @@
-﻿using System.Net.Mail;
-using System.Net;
+using SendGrid;
+using SendGrid.Helpers.Mail;
 
 namespace WebApplication1.Services
 {
@@ -12,30 +12,14 @@ namespace WebApplication1.Services
         }
         public void SendEmail(string Remail, string Subject, string Message)
         {
-            var data = config.GetSection("Credentails");
-            var port = int.Parse(data["port"] ?? "587");
-            var host = data["host"] ?? "smtp.gmail.com";
-            var email = data["email"];
-            var password = data["password"];
+            var apiKey = config["SendGrid:ApiKey"];
+            var fromEmail = config["SendGrid:FromEmail"] ?? "noreply@cryptocoin.com";
 
-            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
-                throw new Exception("Email credentials not configured");
-            SmtpClient smtp = new SmtpClient(host, port)
-            {
-                Credentials = new NetworkCredential(email, password),
-                EnableSsl = true,
-                Timeout = 10000
-            };
-            MailMessage mail = new MailMessage()
-            {
-                From = new MailAddress(email),
-                Subject = Subject,
-                Body = Message,
-
-            };
-            mail.To.Add(new MailAddress(Remail));
-            smtp.Send(mail);
-
+            var client = new SendGridClient(apiKey);
+            var from = new EmailAddress(fromEmail, "CryptoCoin");
+            var to = new EmailAddress(Remail);
+            var msg = MailHelper.CreateSingleEmail(from, to, Subject, Message, Message);
+            client.SendEmailAsync(msg).GetAwaiter().GetResult();
         }
     }
 }
