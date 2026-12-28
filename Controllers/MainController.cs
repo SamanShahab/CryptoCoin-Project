@@ -16,8 +16,9 @@ namespace WebApplication1.Controllers
             if (id == null) return RedirectToAction("Login", "Home");
             var data = db.Users.FirstOrDefault(a=>a.Id==id);
             if (data == null) return RedirectToAction("Login", "Home");
+            var isAdmin = data.Status == "Admin";
             var trans = db.Transaction
-                .Where(a => (a.SenderAccountNumber == data.AccountNumber || a.AccountNumber == data.AccountNumber) && a.Amount > 0)
+                .Where(a => a.Amount > 0 && (isAdmin || a.SenderAccountNumber == data.AccountNumber || a.AccountNumber == data.AccountNumber))
                 .OrderByDescending(a => a.Date)
                 .ToList();
             DataViewModel model = new DataViewModel() {

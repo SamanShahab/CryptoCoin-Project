@@ -93,13 +93,20 @@
                 @{ int i = 1; }
                 @foreach (var t in Model.trans)
                 {
+                    bool isAdmin = Model.user.Status == "Admin";
                     bool isSent = t.SenderAccountNumber == Model.user.AccountNumber;
                     string otherAccNum = isSent ? t.AccountNumber : t.SenderAccountNumber;
+                    var senderUser = Model.users?.FirstOrDefault(u => u.AccountNumber == t.SenderAccountNumber);
+                    var receiverUser = Model.users?.FirstOrDefault(u => u.AccountNumber == t.AccountNumber);
                     var otherUser = Model.users?.FirstOrDefault(u => u.AccountNumber == otherAccNum);
                     <tr>
                         <td style="color:#94a3b8;font-size:.8rem;">@i</td>
                         <td>
-                            @if (isSent)
+                            @if (isAdmin)
+                            {
+                                <span style="background:#ede9fe;color:#4f46e5;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:600;"><i class="fas fa-exchange-alt me-1"></i>Transfer</span>
+                            }
+                            else if (isSent)
                             {
                                 <span style="background:#fee2e2;color:#ef4444;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:600;"><i class="fas fa-arrow-up me-1"></i>Sent</span>
                             }
@@ -109,13 +116,25 @@
                             }
                         </td>
                         <td>
-                            <div style="font-weight:600;font-size:.88rem;">@(otherUser?.Name ?? "Unknown")</div>
-                            <div style="font-size:.75rem;color:#94a3b8;font-family:monospace;">@otherAccNum</div>
+                            @if (isAdmin)
+                            {
+                                <div style="font-weight:600;font-size:.88rem;">@(senderUser?.Name ?? "Unknown") → @(receiverUser?.Name ?? "Unknown")</div>
+                                <div style="font-size:.75rem;color:#94a3b8;font-family:monospace;">@t.SenderAccountNumber → @t.AccountNumber</div>
+                            }
+                            else
+                            {
+                                <div style="font-weight:600;font-size:.88rem;">@(otherUser?.Name ?? "Unknown")</div>
+                                <div style="font-size:.75rem;color:#94a3b8;font-family:monospace;">@otherAccNum</div>
+                            }
                         </td>
                         <td><span class="bank-badge"><span class="bank-dot"></span>@t.BankName</span></td>
                         <td>@t.Reason</td>
                         <td>
-                            @if (isSent)
+                            @if (isAdmin)
+                            {
+                                <span class="amount-pill" style="background:#ede9fe;color:#4f46e5;">$@t.Amount</span>
+                            }
+                            else if (isSent)
                             {
                                 <span class="amount-pill">-$@t.Amount</span>
                             }
