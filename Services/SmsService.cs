@@ -16,17 +16,19 @@ namespace WebApplication1.Services
 
         public void SendSms(string toPhoneNumber, string message)
         {
-            // Get Twilio credentials from configuration
             var data = config.GetSection("TwilioCredentials");
             var accountSid = data["AccountSid"];
             var authToken = data["AuthToken"];
             var fromPhoneNumber = data["FromPhoneNumber"];
 
-            // Initialize the Twilio client with Account SID and Auth Token
-            TwilioClient.Init(accountSid, authToken);
+            // fix number format
+            if (toPhoneNumber.StartsWith("03"))
+                toPhoneNumber = "+92" + toPhoneNumber.Substring(1);
+            else if (!toPhoneNumber.StartsWith("+"))
+                toPhoneNumber = "+" + toPhoneNumber;
 
-            // Send the SMS
-            var messageResponse = MessageResource.Create(
+            TwilioClient.Init(accountSid, authToken);
+            MessageResource.Create(
                 body: message,
                 from: new PhoneNumber(fromPhoneNumber),
                 to: new PhoneNumber(toPhoneNumber)

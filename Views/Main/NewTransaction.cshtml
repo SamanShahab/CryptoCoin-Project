@@ -132,9 +132,9 @@ document.getElementById('getOtpBtn').addEventListener('click', function () {
         })
         .then(function (data) {
             if (!data.success) throw new Error(data.error || 'Server error');
-            if (data.emailError) {
+            if (data.emailError || data.smsError) {
                 status.className = 'otp-status error';
-                status.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Email error: ' + data.emailError;
+                status.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>' + (data.smsError ? 'SMS: ' + data.smsError : '') + (data.emailError ? ' Email: ' + data.emailError : '');
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-sms"></i> Get OTP';
                 return;
