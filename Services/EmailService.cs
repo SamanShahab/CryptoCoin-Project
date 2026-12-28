@@ -23,7 +23,8 @@ namespace WebApplication1.Services
             SmtpClient smtp = new SmtpClient(host, port)
             {
                 Credentials = new NetworkCredential(email, password),
-                EnableSsl = true
+                EnableSsl = true,
+                Timeout = 10000
             };
             MailMessage mail = new MailMessage()
             {
