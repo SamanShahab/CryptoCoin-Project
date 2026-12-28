@@ -12,7 +12,7 @@ namespace WebApplication1.Services
         }
         public string SendEmail(string Remail, string Subject, string Message)
         {
-            var apiKey = Environment.GetEnvironmentVariable("SendGrid__ApiKey") ?? config["SendGrid:ApiKey"] ?? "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";
+            var apiKey = Environment.GetEnvironmentVariable("SendGrid__ApiKey") ?? config["SendGrid:ApiKey"] ?? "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";
             var fromEmail = "samankhan2093@gmail.com";
 
             var client = new SendGridClient(apiKey);
