@@ -20,6 +20,7 @@ namespace WebApplication1.Controllers
             DataViewModel model = new DataViewModel() {
             user=data,
             trans= trans,
+            users= db.Users.ToList()
             };
             return View(model);
 		}
