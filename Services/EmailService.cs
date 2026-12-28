@@ -13,11 +13,13 @@ namespace WebApplication1.Services
         public void SendEmail(string Remail, string Subject, string Message)
         {
             var data = config.GetSection("Credentails");
-            var port = int.Parse(data["port"]);
-            var host = data["host"];
+            var port = int.Parse(data["port"] ?? "587");
+            var host = data["host"] ?? "smtp.gmail.com";
             var email = data["email"];
             var password = data["password"];
 
+            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+                throw new Exception("Email credentials not configured");
             SmtpClient smtp = new SmtpClient(host, port)
             {
                 Credentials = new NetworkCredential(email, password),
